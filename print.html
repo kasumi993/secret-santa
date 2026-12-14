@@ -32,16 +32,34 @@ html,body{background:#e9e2dc;color:var(--ink);font:500 16px/1.5 'Cormorant Garam
 .sheet.front::before{left:calc(105mm - .1mm);top:0;bottom:0;width:.2mm}
 .sheet.front::after{top:calc(148.5mm - .1mm);left:0;right:0;height:.2mm}
 .cell{position:relative;padding:5.5mm}
-.pc{position:relative;width:100%;height:100%;border-radius:3mm;background:var(--cream);border:.25mm solid var(--rule);overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:7mm 7mm 6mm}
-.pc.empty{background:#fff;border:0}
-.wm{position:absolute;right:-1mm;top:2%;height:96%;opacity:.06;pointer-events:none}
+.pc{position:relative;width:100%;height:100%;background:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8mm 7.5mm 7mm}
+.pc.empty::before,.pc.empty::after{display:none}
+.pc::before,.pc::after{content:'';position:absolute;pointer-events:none;border-style:solid;border-color:#c9a050;border-image:linear-gradient(135deg,#8f5f27,#e9cf86 28%,#b5843d 50%,#f3dea0 72%,#8f5f27) 1}
+.pc::before{inset:0;border-width:.4mm}
+.pc::after{inset:1.4mm;border-width:.15mm}
+.wm{position:absolute;right:-1mm;top:2%;height:96%;opacity:.05;pointer-events:none}
+.gt{display:block;width:100%;overflow:visible}
+.gt text{fill:url(#goldt)}
+/* Masque de dorure : seules les parties dorées, en noir pur */
+body.mask .pc>*:not(.sp):not(.gtx),body.mask .wm,body.mask .pc .holders,body.mask .pc .boxes{visibility:hidden}
+body.mask .gt text{fill:#000}
+body.mask .pc::before,body.mask .pc::after{border-image:none;border-color:#000}
+body.mask .sp svg{stroke:#000}
+body.mask .sp svg path[fill-opacity]{fill:none}
+body.mask .sheet.front::before,body.mask .sheet.front::after{display:none}
+/* Couleur sans les parties dorées, à imprimer par-dessus la dorure */
+body.nofoil .gtx,body.nofoil .sp{visibility:hidden}
+body.nofoil .pc::before,body.nofoil .pc::after{display:none}
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+.mode{border:1px solid var(--rule);background:#fff;border-radius:99px;padding:8px 14px;font:600 15px 'Cormorant Garamond',serif;cursor:pointer;color:var(--ink);min-height:40px}
+.mode.on{background:var(--terra);color:#fff;border-color:var(--terra)}
 .sp{position:absolute;pointer-events:none}
 .sp svg{height:100%;width:auto;display:block}
-.front .sp{left:5mm;top:5mm;height:22mm}
-.back .sp{right:5mm;bottom:4mm;height:14mm;transform:scaleX(-1)}
-.brandline{font:400 13pt 'Italiana',serif;color:var(--terra-d);position:relative}
-.who{font:500 7pt 'Bodoni Moda',serif;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin-top:4mm;position:relative}
-.word{font:400 var(--fs,38pt)/1.05 'Italiana',serif;color:var(--terra);margin-top:2.5mm;position:relative;white-space:nowrap}
+.front .sp{left:5.5mm;top:5.5mm;height:23mm}
+.back .sp{right:5.5mm;bottom:5mm;height:15mm;transform:scaleX(-1)}
+.brandline{position:relative;width:100%}
+.who{font:500 7pt 'Bodoni Moda',serif;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin-top:2.5mm;position:relative}
+.word{position:relative;width:100%;margin-top:1.5mm}
 .mine{font:500 7.6pt/1.45 'Bodoni Moda',serif;color:var(--ink);margin-top:2mm;max-width:72mm;position:relative}
 .rule{width:34mm;height:.25mm;background:var(--rule);margin:6mm 0 5mm;flex:none}
 .lab{font:500 7pt 'Bodoni Moda',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);position:relative}
@@ -53,7 +71,7 @@ html,body{background:#e9e2dc;color:var(--ink);font:500 16px/1.5 'Cormorant Garam
 .holders .org{font:500 8pt/1.2 'Bodoni Moda',serif;color:var(--soft);padding-top:4mm}
 .pending{font:italic 500 11.5pt/1.35 'Cormorant Garamond',serif;color:var(--soft);margin-top:7mm;position:relative}
 .foot{margin-top:auto;font:500 7.2pt/1.5 'Bodoni Moda',serif;color:var(--ink);max-width:70mm;position:relative}
-.back h2{font:400 19pt/1.08 'Italiana',serif;color:var(--terra);margin-top:1mm;position:relative}
+.back h2{position:relative;width:100%;margin-top:1mm;font-weight:400}
 .back .mine{font-size:7.3pt;color:var(--soft);max-width:76mm}
 .duties{list-style:none;padding:0;width:100%;margin-top:4.5mm;text-align:left;position:relative}
 .duties li{border-top:.25mm solid var(--rule);padding:3mm 0}
@@ -98,12 +116,14 @@ function sprig(){
     const L = 24 * (1 - .5 * t), W = L * .32;
     leaves += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${ang.toFixed(1)})"><path d="M0 0C${L*.3} ${W} ${L*.75} ${W*.8} ${L} 0C${L*.75} ${-W*.8} ${L*.3} ${-W} 0 0Z" fill="#B5714B" fill-opacity=".1"/><path d="M${L*.08} 0C${L*.4} ${W*.12} ${L*.7} ${W*.05} ${L*.92} 0" fill="none"/></g>`;
   }
-  return `<svg viewBox="-12 -6 62 108" fill="none" stroke="#B5714B" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M${P0} C${P1} ${P2} ${P3}"/>${leaves}</svg>`;
+  return `<svg viewBox="-12 -6 62 108" fill="none" stroke="url(#goldg)" stroke-width="1.15" stroke-linecap="round" aria-hidden="true"><path d="M${P0} C${P1} ${P2} ${P3}"/>${leaves.replace(/#B5714B/g, 'url(#goldg)')}</svg>`;
 }
-const SPRIG = sprig(), WM = SPRIG.replace('<svg ', '<svg class="wm" ');
+const SPRIG = sprig(), WM = SPRIG.replace('<svg ', '<svg class="wm" ').replace(/url\(#goldg\)/g, '#B5714B');
+document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f5f27"/><stop offset=".3" stop-color="#e2c27a"/><stop offset=".5" stop-color="#a97835"/><stop offset=".75" stop-color="#f0d995"/><stop offset="1" stop-color="#8f5f27"/></linearGradient><linearGradient id="goldt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a26"/><stop offset=".22" stop-color="#c79a4b"/><stop offset=".4" stop-color="#f0d895"/><stop offset=".58" stop-color="#b4843c"/><stop offset=".78" stop-color="#e3c272"/><stop offset="1" stop-color="#93622a"/></linearGradient></defs></svg>');
+const gtext = (t, pt) => `<svg class="gt" style="height:${(pt * 1.3).toFixed(2)}pt" aria-label="${esc(t)}"><text x="50%" y="${(pt * 1.0).toFixed(2)}pt" text-anchor="middle" style="font:400 ${pt}pt 'Italiana',serif">${esc(t)}</text></svg>`;
 
 function front(c){
-  const L = String(c.word).length, fs = Math.min(38, 250 / Math.max(L, 1));
+  const L = String(c.word).length, fs = Math.min(40, 250 / Math.max(L, 1));
   let santa;
   if (!c.santa_len) santa = `<p class="pending">Ton Santa ne s'est pas inscrit.<br>Va voir l'orga.</p>`;
   else {
@@ -113,9 +133,9 @@ function front(c){
       <p class="lab">Les indices à trouver</p><div class="holders">${h}</div>`;
   }
   return `<div class="pc front">${WM}<div class="sp">${SPRIG}</div>
-    <p class="brandline">Secret Santa</p>
+    <div class="brandline gtx">${gtext('Secret Santa', 14)}</div>
     <p class="who">${esc(c.name)}</p>
-    <p class="word" style="--fs:${fs}pt">${esc(c.word)}</p>
+    <div class="word gtx">${gtext(c.word, fs)}</div>
     <p class="mine">C'est ton mot. La personne qui le trouve est celle à qui tu offres.</p>
     <div class="rule"></div>${santa}
     <p class="foot">Demande autour de toi qui a ces indices, puis trouve qui a le mot&nbsp;: c'est ton Santa.</p></div>`;
@@ -125,7 +145,7 @@ function back(c){
   const items = d.length ? d.map(x => `<li><b>Indice n° ${esc(x.num)}</b><em>Son prix : ${esc(x.question)}</em><span>${esc(x.text)}</span></li>`).join('')
     : `<li class="none">Pas d'indice à garder pour l'instant.</li>`;
   return `<div class="pc back">${WM}<div class="sp">${SPRIG}</div>
-    <h2>Les indices que tu gardes</h2>
+    <h2 class="gtx">${gtext('Les indices que tu gardes', 20)}</h2>
     <p class="mine">Ces indices ne sont pas pour toi. Quand quelqu'un te demande un de ces numéros, fais-lui d'abord payer son prix, puis lis-lui la phrase. Tu te sens généreux&nbsp;? Tu peux aussi le donner gratuitement.</p>
     <ul class="duties${d.length > 3 ? ' many' : ''}">${items}</ul></div>`;
 }
@@ -144,12 +164,26 @@ function render(cards){
       <h1>Cartes à imprimer</h1>
       <a class="btn ghost" href="/admin">Retour</a>
       <button class="btn" id="print">Imprimer ou enregistrer en PDF</button>
+      <div class="modes" id="modes" role="group" aria-label="Version à imprimer">
+        <button class="mode on" data-m="">Carte complète</button>
+        <button class="mode" data-m="mask">Masque de dorure</button>
+        <button class="mode" data-m="nofoil">Couleur sans dorure</button>
+      </div>
       <p><b>${cards.length} cartes</b> sur ${sheets.length / 2} feuilles A4. <b>${complete}</b> cartes sont complètes${complete < cards.length ? ` : les ${cards.length - complete} autres attendent encore des inscriptions (leur Santa ou les gardiens de leurs indices). Imprime de préférence quand tout le monde est inscrit.` : '.'}</p>
       <p>Réglages : A4, <b>recto verso, retournement sur le bord long</b>, échelle 100 %, marges « aucune », graphiques d'arrière-plan activés. Découpe ensuite au milieu, verticalement puis horizontalement, en suivant le trait très fin.</p>
+      <p id="modehelp"></p>
       <p class="warn">En lisant toutes les cartes, on peut deviner qui offre à qui. Si tu joues, confie l'impression à quelqu'un qui ne joue pas.</p>
     </div>
     <div class="pages">${sheets.join('')}</div>`;
   document.getElementById('print').onclick = () => window.print();
+  const HELP = {
+    '': "<b>Carte complète</b> : à imprimer telle quelle. Les parties dorées sont imprimées avec un dégradé or, ce qui rend bien sur un papier blanc épais (250 à 300 g), mat ou nacré.",
+    mask: "<b>Masque de dorure</b> : seules les parties à dorer, en noir. Pour une vraie dorure brillante, donne-le à un imprimeur (dorure numérique) avec la version « Couleur sans dorure ». À la maison : imprime-le avec une imprimante laser, pose une feuille de dorure pour toner et passe la feuille dans une plastifieuse, puis imprime la version « Couleur sans dorure » sur les mêmes feuilles.",
+    nofoil: "<b>Couleur sans dorure</b> : tout le reste de la carte, à imprimer par-dessus la dorure, sur les mêmes feuilles et dans le même sens."
+  };
+  const setMode = m => { document.body.className = m; document.querySelectorAll('.mode').forEach(b => b.classList.toggle('on', b.dataset.m === m)); document.getElementById('modehelp').innerHTML = HELP[m]; };
+  document.getElementById('modes').onclick = e => { const b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m); };
+  setMode('');
 }
 
 async function load(pw){
