@@ -244,7 +244,7 @@ function renderTop(){
   if ($('fin')) $('fin').onclick = () => act('admin_set_finale', {p_on: !S.finale}, 'amsg', S.finale ? 'Finale fermée.' : 'Finale ouverte.');
   if ($('unlaunch')) $('unlaunch').onclick = () => { if (confirm('Annuler le lancement ?\nLes cartes, numéros et indices seront effacés. Les inscriptions restent.')) act('admin_unlaunch', {}, 'amsg', 'Lancement annulé. Les inscriptions sont conservées.'); };
   if ($('cgo')) { const read = async () => { const n = parseInt($('cnum').value, 10); if (!n) return;
-      try { const c = await rpc('admin_clue', {p_pw: PW, p_number: n}); $('cres').innerHTML = `<b>Indice n° ${esc(c.num)}</b> · ${esc(c.text)}<br><i>Question : ${esc(c.question)}</i>`; }
+      try { const c = await rpc('admin_clue', {p_pw: PW, p_number: n}); $('cres').innerHTML = `<b>Indice n° ${esc(c.num)}</b> · ${esc(c.text)}<br><i>Son prix : ${esc(c.question)}</i>`; }
       catch(e) { if (!guard(e)) $('cres').textContent = e.code === 'unknown_clue' ? "Cet indice n'existe pas (encore)." : errMsg(e); } };
     $('cgo').onclick = read; $('cnum').onkeydown = e => { if (e.key === 'Enter') read(); }; }
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('url').value); setMsg('amsg', 'Lien copié.', true); } catch(e) { $('url').select(); setMsg('amsg', 'Sélectionne le lien et copie-le.', false); } };

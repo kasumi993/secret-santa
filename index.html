@@ -172,17 +172,17 @@ main{position:relative;z-index:1;max-width:460px;margin:0 auto;min-height:100vh;
         <li>Rouvre le même lien : <b>ta carte apparaît</b>.</li>
         <li>Au recto, il y a <b>ton mot secret</b>, dans une langue du Sénégal. Garde-le pour toi.</li>
         <li>Juste en dessous, il y a <b>les numéros des 3 indices</b> que tu devras trouver. Ils parlent du mot de ton Santa.</li>
-        <li>Touche la carte pour la retourner. Au dos, il y a <b>3 indices que tu gardes pour d'autres</b>. Ne les montre à personne.</li>
+        <li>Touche la carte pour la retourner. Au dos, il y a <b>3 indices que tu gardes pour d'autres</b>, chacun avec son « prix ». Ne les montre à personne.</li>
       </ol>
     </div>
     <div class="phase">
       <h3><small>Le jour J</small>Je cherche mon Santa <span class="tag" id="tag3"></span></h3>
       <ol class="steps">
         <li>Demande autour de toi : <b>« Qui a l'indice 40 ? »</b> (avec tes propres numéros).</li>
-        <li>Quand tu trouves la personne, <b>discutez 3 minutes</b> sur la question écrite au dos de sa carte. Ensuite, elle te lit l'indice.</li>
+        <li>Quand tu trouves la personne, elle te demande <b>un petit prix</b> : une anecdote, un mini-défi ou une devinette. Ensuite, elle te lit l'indice.</li>
         <li>Avec tes 3 indices (la langue, le sens et la première lettre), <b>trouve le mot</b>. Demande à quelqu'un qui parle la langue de t'aider.</li>
         <li>Demande autour de toi : <b>« Tu as le mot… ? »</b>. La personne qui l'a, c'est ton Santa : elle te donne ton cadeau.</li>
-        <li><b>Joue aussi pour les autres.</b> Quand on te demande un des indices que tu gardes, discute puis lis la phrase. Et si quelqu'un te dit ton mot, c'est la personne à qui tu offres : donne-lui ton cadeau.</li>
+        <li><b>Joue aussi pour les autres.</b> Quand on te demande un des indices que tu gardes, fais payer son prix (ou sois généreux), puis lis la phrase. Et si quelqu'un te dit ton mot, c'est la personne à qui tu offres : donne-lui ton cadeau.</li>
       </ol>
     </div>
     <div class="rules">
@@ -387,7 +387,7 @@ function renderWaiting(d){
       <h3>La suite, étape par étape</h3>
       <ol class="steps">
         <li><b>Le 17 décembre :</b> ta carte arrive, avec ton mot secret et les numéros des 3 indices à trouver. Au dos, 3 indices que tu gardes pour d'autres.</li>
-        <li><b>Le jour J :</b> tu cherches qui a tes indices, tu discutes avec chacun, tu devines le mot et tu trouves ton Santa.</li>
+        <li><b>Le jour J :</b> tu cherches qui a tes indices, tu paies leur petit prix (une anecdote, un défi, une devinette), tu devines le mot et tu trouves ton Santa.</li>
       </ol>
       <button class="btn ghost" data-help style="margin:4px 0 10px">Lire toutes les règles</button>
     </section>
@@ -427,12 +427,12 @@ function frontHTML(d){
 }
 function backHTML(d){
   const list = (d.duties || []);
-  const items = list.length ? list.map(x => `<li><b>Indice n° ${esc(x.num)}</b><em>D'abord, parlez de : ${esc(x.question)}</em><span>${esc(x.text)}</span></li>`).join('')
+  const items = list.length ? list.map(x => `<li><b>Indice n° ${esc(x.num)}</b><em>Son prix : ${esc(x.question)}</em><span>${esc(x.text)}</span></li>`).join('')
     : `<li class="none">Tu n'as pas encore d'indice à garder.<br>Reviens un peu plus tard.</li>`;
   return `${WM}
     <div class="sp">${SPRIG}</div>
     <h2>Les indices que tu gardes</h2>
-    <p class="mine">Ces indices ne sont pas pour toi. Quand quelqu'un te demande l'un de ces numéros, discutez 3&nbsp;minutes sur la question, puis lis-lui la phrase.</p>
+    <p class="mine">Ces indices ne sont pas pour toi. Quand quelqu'un te demande un de ces numéros, fais-lui d'abord payer son prix, puis lis-lui la phrase. Tu te sens généreux&nbsp;? Tu peux aussi le donner gratuitement.</p>
     <ul class="duties${list.length > 3 ? ' many' : ''}">${items}</ul>`;
 }
 function actionsHTML(d){
@@ -454,11 +454,11 @@ function guideHTML(d){
   return `<h3>Le jour J, étape par étape</h3>
     <ol class="steps">
       <li>${step1}</li>
-      <li>Quand tu trouves la personne, <b>discutez 3 minutes</b> sur la question écrite au dos de sa carte. Ensuite, elle te lit l'indice.</li>
+      <li>Quand tu trouves la personne, elle te demande <b>un petit prix</b> : raconter une anecdote, relever un mini-défi ou trouver une devinette. Ensuite, elle te lit l'indice.</li>
       <li>Avec tes 3 indices (la langue, le sens et la première lettre), <b>trouve le mot</b>. Demande de l'aide pour traduire.</li>
       <li>Vérifie-le avec le bouton <b>« J'ai trouvé le mot de mon Santa »</b>.</li>
       <li>Demande autour de toi : <b>« Tu as le mot… ? »</b>. La personne qui l'a, c'est ton Santa : elle te donne ton cadeau.</li>
-      <li><b>Joue aussi pour les autres.</b> ${mine.length ? `Quand on te demande ${mine.length > 1 ? 'les indices' : "l'indice"} ${list(mine)}, discute puis lis la phrase écrite au dos de ta carte.` : 'Au dos de ta carte, tu garderas des indices pour d\'autres.'} Et si quelqu'un te dit ton mot, « ${esc(d.word)} », donne-lui ton cadeau.</li>
+      <li><b>Joue aussi pour les autres.</b> ${mine.length ? `Quand on te demande ${mine.length > 1 ? 'les indices' : "l'indice"} ${list(mine)}, fais payer le prix noté au dos de ta carte, puis lis la phrase.` : 'Au dos de ta carte, tu garderas des indices pour d\'autres.'} Et si quelqu'un te dit ton mot, « ${esc(d.word)} », donne-lui ton cadeau.</li>
     </ol>
     <div class="rules"><p><b>Règles d'or.</b> Ne montre jamais le dos de ta carte. Ne dis pas ton mot : si on te demande « tu as le mot… ? », réponds seulement oui ou non.</p><p>Un indice introuvable ? L'orga peut te le lire.</p></div>`;
 }
