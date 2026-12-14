@@ -71,7 +71,7 @@ main{position:relative;z-index:1;max-width:460px;margin:0 auto;min-height:100vh;
 .card.shine .front::after{animation:sweep 1.2s ease-out forwards}
 @keyframes sweep{to{transform:translateX(130%)}}
 .num{align-self:flex-end;font:500 3.7cqw 'Bodoni Moda',serif;letter-spacing:.12em;color:var(--terra);border:1px solid var(--rule);border-radius:99px;padding:1.2cqw 3.2cqw;position:relative}
-.who{font:500 2.9cqw 'Bodoni Moda',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin-top:4cqw;position:relative}
+.who{font:500 2.9cqw 'Bodoni Moda',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin-top:9cqw;position:relative}
 .word{font:400 var(--fs,17cqw)/1.05 'Italiana',serif;color:var(--terra);margin-top:3.5cqw;position:relative;white-space:nowrap}
 .mine{font:500 3.5cqw/1.45 'Bodoni Moda',serif;color:var(--ink);margin-top:2.5cqw;max-width:76cqw;position:relative}
 .rule{width:38cqw;height:1px;background:var(--rule);margin:7cqw 0 6.5cqw;flex:none}
@@ -145,10 +145,10 @@ main{position:relative;z-index:1;max-width:460px;margin:0 auto;min-height:100vh;
     <p class="lead">Cette année, ton cadeau, tu vas le mériter : pour découvrir qui est ton Santa, il va falloir aller parler aux collègues.</p>
     <ol class="steps">
       <li><b>Inscris-toi.</b> Choisis ton nom, puis la personne à qui tu offres ton cadeau. Personne ne voit ce choix, même pas l'orga.</li>
-      <li><b>Le jour J, ta carte apparaît.</b> Elle porte ton numéro, ton mot secret dans une langue du Sénégal, et trois numéros de collègues.</li>
-      <li><b>Va voir ces trois collègues.</b> Après 3 minutes de discussion, chacun te donne un indice sur le mot de ton Santa : la langue, le sens ou la première lettre.</li>
+      <li><b>Le jour J, ta carte apparaît.</b> Elle porte ton mot secret dans une langue du Sénégal et trois numéros d'indices à trouver.</li>
+      <li><b>Trouve qui a ces indices.</b> Demande autour de toi : « Qui a l'indice 40 ? ». Après 3 minutes de discussion, la personne te lit son indice sur le mot de ton Santa : la langue, le sens ou la première lettre.</li>
       <li><b>Traduis le mot</b> en demandant autour de toi, puis trouve qui l'a sur sa carte. C'est ton Santa : il te remet ton cadeau.</li>
-      <li><b>Toi aussi, tu joues pour les autres.</b> Au dos de ta carte, tu gardes des indices pour trois personnes. Et quelqu'un cherche ton mot : quand il te le dit, offre-lui ton cadeau.</li>
+      <li><b>Toi aussi, tu joues pour les autres.</b> Au dos de ta carte, tu gardes trois indices numérotés pour d'autres. Et quelqu'un cherche ton mot : quand il te le dit, offre-lui ton cadeau.</li>
     </ol>
     <div class="rules">
       <p><b>Ne montre jamais le dos de ta carte</b> et ne dis pas ton mot. Si on te demande « tu as le mot… ? », réponds seulement oui ou non.</p>
@@ -351,28 +351,27 @@ function frontHTML(d){
     const n = s.length || 0, bw = n > 8 ? 5 : 6.5, gap = n > 8 ? 1.8 : 2.4;
     const boxes = Array.from({length: n}, () => '<i></i>').join('');
     const h = [0, 1, 2].map(i => s.holders && s.holders[i] != null
-      ? `<span><small>N°</small>${esc(s.holders[i])}</span>` : `<span class="org">l'orga</span>`).join('');
+      ? `<span><small>Indice</small>${esc(s.holders[i])}</span>` : `<span class="org">bientôt</span>`).join('');
     santa = `<p class="lab">Ton Santa a le mot</p><div class="boxes" style="--bw:${bw}cqw;--gap:${gap}cqw" aria-label="${n} lettres">${boxes}</div>
-      <p class="lab">Tes indices t'attendent chez</p><div class="holders">${h}</div>`;
+      <p class="lab">Les indices à trouver</p><div class="holders">${h}</div>`;
   }
   return `${WM}
     <div class="sp">${SPRIG}</div>
-    <span class="num">N° ${esc(d.number)}</span>
     <p class="who">${esc(d.name)}</p>
     <p class="word" style="--fs:${fs}cqw">${esc(d.word)}</p>
     <p class="mine">C'est ton mot. La personne qui le trouve est celle à qui tu offres.</p>
     <div class="rule"></div>${santa}
-    <p class="foot">Trouve le mot, puis la personne qui l'a&nbsp;: c'est ton Santa.</p>
+    <p class="foot">Demande autour de toi qui a ces indices, puis trouve qui a le mot&nbsp;: c'est ton Santa.</p>
     ${d.found ? '<span class="stamp">Mot trouvé</span>' : ''}`;
 }
 function backHTML(d){
   const list = (d.duties || []);
-  const items = list.length ? list.map(x => `<li><b>Pour le n° ${esc(x.for)}</b><em>${esc(x.question)}</em><span>${esc(x.text)}</span></li>`).join('')
+  const items = list.length ? list.map(x => `<li><b>Indice n° ${esc(x.num)}</b><em>D'abord, parlez de : ${esc(x.question)}</em><span>${esc(x.text)}</span></li>`).join('')
     : `<li class="none">Tu n'as pas encore d'indice à garder.<br>Reviens un peu plus tard.</li>`;
   return `${WM}
     <div class="sp">${SPRIG}</div>
     <h2>Les indices que tu gardes</h2>
-    <p class="mine">Ne montre jamais cette face. Quand quelqu'un te donne son numéro, discutez 3&nbsp;minutes sur la question, puis lis-lui son indice.</p>
+    <p class="mine">Ces indices ne sont pas pour toi. Quand quelqu'un te demande l'un de ces numéros, discutez 3&nbsp;minutes sur la question, puis lis-lui la phrase.</p>
     <ul class="duties${list.length > 3 ? ' many' : ''}">${items}</ul>`;
 }
 function actionsHTML(d){
@@ -387,16 +386,17 @@ function actionsHTML(d){
 
 function guideHTML(d){
   const h = d.santa && d.santa.holders && d.santa.holders.length ? d.santa.holders : null;
-  const who = h ? (h.length > 1 ? 'les n° ' + h.slice(0, -1).map(esc).join(', ') + ' et ' + esc(h[h.length - 1]) : 'le n° ' + esc(h[0])) : 'les numéros notés sur ta carte';
+  const who = h ? (h.length > 1 ? 'les indices n° ' + h.slice(0, -1).map(esc).join(', ') + ' et ' + esc(h[h.length - 1]) : "l'indice n° " + esc(h[0])) : 'les indices notés sur ta carte';
+  const ask = h ? esc(h[0]) : '40';
   return `<h3>Comment jouer</h3>
     <ol class="steps">
-      <li><b>Va voir ${who}.</b> Chacun garde un indice sur le mot de ton Santa.</li>
-      <li><b>Discutez 3 minutes</b> sur la question qu'il a sur sa carte, puis il te lit ton indice.</li>
+      <li><b>Trouve qui a ${who}.</b> Demande autour de toi : « Qui a l'indice ${ask} ? »</li>
+      <li><b>Discutez 3 minutes</b> sur la question écrite au dos de sa carte, puis il te lit la phrase.</li>
       <li><b>Assemble les indices</b> : la langue, le sens, la première lettre. Demande autour de toi pour traduire.</li>
       <li><b>Trouve qui a ce mot</b> sur sa carte : c'est ton Santa, il te remet ton cadeau.</li>
       <li><b>Joue aussi pour les autres.</b> Quelqu'un cherche ton mot, « ${esc(d.word)} » : quand il te le dit, offre-lui ton cadeau.</li>
     </ol>
-    <div class="rules"><p><b>Ne montre jamais le dos de ta carte</b> et ne dis pas ton mot. Si on te demande « tu as le mot… ? », réponds seulement oui ou non.</p></div>`;
+    <div class="rules"><p><b>Ne montre jamais le dos de ta carte</b> et ne dis pas ton mot. Si on te demande « tu as le mot… ? », réponds seulement oui ou non.</p><p>Un indice introuvable ? L'orga peut te le lire.</p></div>`;
 }
 
 function renderCard(d, animate){
@@ -460,7 +460,7 @@ function wireActions(d){
   const rev = document.getElementById('rev');
   if (rev) rev.onclick = async () => {
     try { const r = await rpc('reveal_santa', {p_token: ls.get('ss_token')});
-      rev.outerHTML = `<p style="margin-top:12px">Ton Santa, c'est <b>${esc(r.name)}</b> (n° ${esc(r.number)}), avec le mot <b>${esc(r.word)}</b>.</p>`; }
+      rev.outerHTML = `<p style="margin-top:12px">Ton Santa, c'est <b>${esc(r.name)}</b>, avec le mot <b>${esc(r.word)}</b>.</p>`; }
     catch(e) { msg().textContent = errMsg(e); }
   };
 }
