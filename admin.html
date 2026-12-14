@@ -78,7 +78,29 @@ textarea{min-height:110px;resize:vertical;margin-top:8px}
 .danger-zone{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .login{max-width:420px;margin:12vh auto 0}
 .login .btn{width:100%;margin-top:12px}
+.icon{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:10px;border:1px solid transparent;background:none;cursor:pointer;color:var(--bad);vertical-align:middle}
+.icon:hover,.icon:focus-visible{background:#fbe9e3;border-color:#efc9bd;outline:none}
+.icon.ok{color:var(--good)}.icon.ok:hover{background:#e3f0e3;border-color:#c5dec5}
+.icon.lock{color:#b3a59b;cursor:default}.icon.lock:hover{background:none;border-color:transparent}
+.icon svg{width:20px;height:20px}
+#wtbl{table-layout:fixed}
+#wtbl col.c-act{width:56px}
+#wtbl td{padding:5px 6px}
+#wtbl td:last-child{text-align:center}
 @media(max-width:780px){.top{grid-template-columns:minmax(0,1fr)}.acts{white-space:normal}}
+@media(max-width:640px){
+  #wtbl thead{display:none}
+  #wtbl,#wtbl tbody{display:block}
+  #wtbl tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 44px;gap:2px 6px;padding:8px 8px;border-bottom:1px solid var(--rule)}
+  #wtbl td{border:0;padding:0}
+  #wtbl td:nth-child(1){grid-column:1/3;grid-row:1}
+  #wtbl td:nth-child(1) input{font-weight:600;font-size:19px}
+  #wtbl td:nth-child(4){grid-column:3;grid-row:1/3;align-self:center}
+  #wtbl td:nth-child(2){grid-column:1;grid-row:2}
+  #wtbl td:nth-child(3){grid-column:2;grid-row:2}
+  #wtbl td input{border-color:var(--rule);background:#fff}
+  #wtbl td[colspan]{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -164,7 +186,7 @@ async function start(){
       <button class="btn ghost" id="wexport">Télécharger en Excel</button>
     </div>
     <label class="help" style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="replace"> À l'import, remplacer toute la liste (avant le lancement uniquement)</label>
-    <div class="tbl"><table><thead><tr><th>Mot</th><th>Langue</th><th>Sens</th><th></th></tr></thead><tbody id="wbody"><tr><td colspan="4" class="note">Chargement…</td></tr></tbody></table></div>
+    <div class="tbl"><table id="wtbl"><colgroup><col style="width:30%"><col style="width:22%"><col><col class="c-act"></colgroup><thead><tr><th>Mot</th><th>Langue</th><th>Sens</th><th></th></tr></thead><tbody id="wbody"><tr><td colspan="4" class="note">Chargement…</td></tr></tbody></table></div>
     <datalist id="langs"></datalist>
     <p class="msg" id="wmsg"></p>
     <p class="help">Clique dans une case pour corriger : c'est enregistré dès que tu sors de la case. Le fichier Excel a trois colonnes : Mot, Langue, Sens.</p>
@@ -260,14 +282,21 @@ async function loadWords(){
   try { W = await rpc('admin_words', {p_pw: PW}); renderWords(); }
   catch(e) { if (!guard(e)) setMsg('wmsg', errMsg(e), false); }
 }
+const ICON = {
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+};
 function renderWords(){
   const toks = low(view.wq).split(/\s+/).filter(Boolean);
   const rows = W.filter(w => !toks.length || toks.every(t => low(w.word + ' ' + w.lang + ' ' + w.meaning).includes(t)));
   const langs = [...new Set(W.map(w => w.lang).concat(['wolof', 'pulaar', 'sérère', 'diola', 'mandinka', 'soninké']))];
   $('langs').innerHTML = langs.map(l => `<option value="${esc(l)}">`).join('');
   $('wcount').textContent = `${W.length} mots pour ${S.total} participants` + (W.length >= S.total ? '' : ` : il en manque ${S.total - W.length}`);
-  const add = view.adding ? `<tr class="new" data-id="new"><td><input data-f="word" placeholder="Mot"></td><td><input data-f="lang" list="langs" placeholder="Langue"></td><td><input data-f="meaning" placeholder="Sens en français"></td><td class="acts"><button data-w="addsave">Ajouter</button><button data-w="addcancel">Annuler</button></td></tr>` : '';
-  $('wbody').innerHTML = add + (rows.length ? rows.map(w => `<tr data-id="${w.id}"><td><input data-f="word" value="${esc(w.word)}" aria-label="Mot"></td><td><input data-f="lang" list="langs" value="${esc(w.lang)}" aria-label="Langue"></td><td><input data-f="meaning" value="${esc(w.meaning)}" aria-label="Sens"></td><td class="acts">${w.used ? '<span class="no">sur une carte</span>' : `<button class="warn" data-w="del" data-id="${w.id}" data-n="${esc(w.word)}">Supprimer</button>`}</td></tr>`).join('')
+  const add = view.adding ? `<tr class="new" data-id="new"><td><input data-f="word" placeholder="Mot"></td><td><input data-f="lang" list="langs" placeholder="Langue"></td><td><input data-f="meaning" placeholder="Sens en français"></td><td><button class="icon ok" data-w="addsave" title="Ajouter ce mot" aria-label="Ajouter ce mot">${ICON.check}</button></td></tr>` : '';
+  $('wadd').textContent = view.adding ? "Annuler l'ajout" : 'Ajouter un mot';
+  $('wadd').className = view.adding ? 'btn ghost' : 'btn';
+  $('wbody').innerHTML = add + (rows.length ? rows.map(w => `<tr data-id="${w.id}"><td><input data-f="word" value="${esc(w.word)}" aria-label="Mot"></td><td><input data-f="lang" list="langs" value="${esc(w.lang)}" aria-label="Langue"></td><td><input data-f="meaning" value="${esc(w.meaning)}" aria-label="Sens"></td><td>${w.used ? `<span class="icon lock" title="Ce mot est sur une carte">${ICON.lock}</span>` : `<button class="icon" data-w="del" data-id="${w.id}" data-n="${esc(w.word)}" title="Supprimer « ${esc(w.word)} »" aria-label="Supprimer ${esc(w.word)}">${ICON.trash}</button>`}</td></tr>`).join('')
     : `<tr><td colspan="4" class="note">Aucun mot ne correspond.</td></tr>`);
   if (view.adding) $('wbody').querySelector('tr.new input').focus();
 }
@@ -303,14 +332,13 @@ function wireStatic(){
     try { const r = await rpc('admin_import_names', {p_pw: PW, p_names: names}); S = await rpc('admin_stats', {p_pw: PW}); renderTop(); renderPeople(); $('tnames').value = ''; setMsg('pmsg', `${r.added} noms ajoutés. Total : ${r.total}.`, true); }
     catch(err) { if (!guard(err)) setMsg('pmsg', errMsg(err), false); } };
   $('wq').oninput = e => { view.wq = e.target.value; renderWords(); };
-  $('wadd').onclick = () => { view.adding = true; view.wq = ''; $('wq').value = ''; renderWords(); };
+  $('wadd').onclick = () => { view.adding = !view.adding; if (view.adding) { view.wq = ''; $('wq').value = ''; } renderWords(); };
   $('wbody').addEventListener('focusout', e => { const tr = e.target.closest('tr'); if (!tr || tr.dataset.id === 'new') return;
     setTimeout(() => { if (!tr.contains(document.activeElement)) saveWord(tr); }, 0); });
   $('wbody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { const tr = e.target.closest('tr'); if (tr.dataset.id === 'new') saveWord(tr); else e.target.blur(); } });
   $('wbody').onclick = async e => {
     const b = e.target.closest('[data-w]'); if (!b) return;
     if (b.dataset.w === 'addsave') saveWord(b.closest('tr'));
-    else if (b.dataset.w === 'addcancel') { view.adding = false; renderWords(); }
     else if (b.dataset.w === 'del' && confirm(`Supprimer le mot « ${b.dataset.n} » ?`)) {
       try { await rpc('admin_delete_word', {p_pw: PW, p_id: +b.dataset.id}); W = W.filter(w => w.id !== +b.dataset.id); S = await rpc('admin_stats', {p_pw: PW}); renderTop(); renderWords(); setMsg('wmsg', `« ${b.dataset.n} » supprimé.`, true); }
       catch(err) { if (!guard(err)) setMsg('wmsg', errMsg(err), false); }
