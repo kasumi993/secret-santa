@@ -131,6 +131,20 @@ main{position:relative;z-index:1;max-width:460px;margin:0 auto;min-height:100vh;
 .guide{background:rgba(252,244,238,.96);color:var(--ink);border-radius:16px;padding:18px 16px 8px;margin-top:16px;box-shadow:0 16px 40px rgba(20,6,2,.3)}
 .guide h3{font:400 26px/1.1 'Italiana',serif;color:var(--terra-d);margin-bottom:12px}
 .guide .rules{margin:0 0 12px}
+.phases{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 18px;padding:0;position:relative}
+.phases::before{content:'';position:absolute;left:16.6%;right:16.6%;top:13px;height:1px;background:rgba(240,194,156,.35)}
+.phases li{position:relative;text-align:center;color:rgba(247,233,220,.62);font-size:14px;line-height:1.25}
+.phases i{display:grid;place-items:center;width:27px;height:27px;margin:0 auto 6px;border-radius:50%;border:1px solid rgba(240,194,156,.55);background:#4a2418;font:500 12px 'Bodoni Moda',serif;font-style:normal;color:var(--gold)}
+.phases b{display:block;font:600 16px 'Cormorant Garamond',serif;color:var(--light)}
+.phases li.done i{background:var(--gold);color:#4a2418;border-color:var(--gold)}
+.phases li.now i{background:var(--terra);color:#fff;border-color:var(--gold);box-shadow:0 0 0 4px rgba(240,194,156,.18)}
+.phases li.now{color:var(--gold)}
+.phase{border-top:1px solid var(--rule);padding-top:14px;margin-top:14px}
+.phase h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font:400 24px/1.15 'Italiana',serif;color:var(--terra-d);margin-bottom:10px}
+.phase h3 small{flex-basis:100%;font:500 10.5px 'Bodoni Moda',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.tag{font:500 10px 'Bodoni Moda',serif;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:3px 8px;background:#efe0d5;color:var(--terra-d)}
+.tag.done{background:#dcebdc;color:#2f6b3a}
+.tag.now{background:var(--terra);color:#fff}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.teaser{animation:none}.card.shine .front::after{animation:none}}
 </style>
 </head>
@@ -142,17 +156,38 @@ main{position:relative;z-index:1;max-width:460px;margin:0 auto;min-height:100vh;
     <button class="close" id="helpX" aria-label="Fermer">×</button>
     <p class="kicker">Bienvenue</p>
     <h2 id="helpTitle">Le Secret Santa du séminaire</h2>
-    <p class="lead">Cette année, ton cadeau, tu vas le mériter : pour découvrir qui est ton Santa, il va falloir aller parler aux collègues.</p>
-    <ol class="steps">
-      <li><b>Inscris-toi.</b> Choisis ton nom, puis la personne à qui tu offres ton cadeau. Personne ne voit ce choix, même pas l'orga.</li>
-      <li><b>Le jour J, ta carte apparaît.</b> Elle porte ton mot secret dans une langue du Sénégal et trois numéros d'indices à trouver.</li>
-      <li><b>Trouve qui a ces indices.</b> Demande autour de toi : « Qui a l'indice 40 ? ». Après 3 minutes de discussion, la personne te lit son indice sur le mot de ton Santa : la langue, le sens ou la première lettre.</li>
-      <li><b>Traduis le mot</b> en demandant autour de toi, puis trouve qui l'a sur sa carte. C'est ton Santa : il te remet ton cadeau.</li>
-      <li><b>Toi aussi, tu joues pour les autres.</b> Au dos de ta carte, tu gardes trois indices numérotés pour d'autres. Et quelqu'un cherche ton mot : quand il te le dit, offre-lui ton cadeau.</li>
-    </ol>
+    <p class="lead">Cette année, ton cadeau, tu vas le mériter : pour découvrir qui est ton Santa, il va falloir aller parler aux collègues. Le jeu se passe en trois temps.</p>
+    <div class="phase">
+      <h3><small>Avant le 17 décembre</small>Je m'inscris <span class="tag" id="tag1"></span></h3>
+      <ol class="steps">
+        <li>Ouvre ce lien sur ton téléphone.</li>
+        <li>Tape ton prénom, puis <b>choisis ton nom</b> dans les suggestions.</li>
+        <li><b>Choisis la personne à qui tu offres</b> ton cadeau : celle que tu as tirée au sort. Personne ne verra ce choix, même pas l'orga.</li>
+        <li>Vérifie, valide, et <b>note ton code de secours</b>. C'est tout pour l'instant.</li>
+      </ol>
+    </div>
+    <div class="phase">
+      <h3><small>Le 17 décembre</small>Je reçois ma carte <span class="tag" id="tag2"></span></h3>
+      <ol class="steps">
+        <li>Rouvre le même lien : <b>ta carte apparaît</b>.</li>
+        <li>Au recto, il y a <b>ton mot secret</b>, dans une langue du Sénégal. Garde-le pour toi.</li>
+        <li>Juste en dessous, il y a <b>les numéros des 3 indices</b> que tu devras trouver. Ils parlent du mot de ton Santa.</li>
+        <li>Touche la carte pour la retourner. Au dos, il y a <b>3 indices que tu gardes pour d'autres</b>. Ne les montre à personne.</li>
+      </ol>
+    </div>
+    <div class="phase">
+      <h3><small>Le jour J</small>Je cherche mon Santa <span class="tag" id="tag3"></span></h3>
+      <ol class="steps">
+        <li>Demande autour de toi : <b>« Qui a l'indice 40 ? »</b> (avec tes propres numéros).</li>
+        <li>Quand tu trouves la personne, <b>discutez 3 minutes</b> sur la question écrite au dos de sa carte. Ensuite, elle te lit l'indice.</li>
+        <li>Avec tes 3 indices (la langue, le sens et la première lettre), <b>trouve le mot</b>. Demande à quelqu'un qui parle la langue de t'aider.</li>
+        <li>Demande autour de toi : <b>« Tu as le mot… ? »</b>. La personne qui l'a, c'est ton Santa : elle te donne ton cadeau.</li>
+        <li><b>Joue aussi pour les autres.</b> Quand on te demande un des indices que tu gardes, discute puis lis la phrase. Et si quelqu'un te dit ton mot, c'est la personne à qui tu offres : donne-lui ton cadeau.</li>
+      </ol>
+    </div>
     <div class="rules">
-      <p><b>Ne montre jamais le dos de ta carte</b> et ne dis pas ton mot. Si on te demande « tu as le mot… ? », réponds seulement oui ou non.</p>
-      <p>Un souci ? L'orga a toutes les réponses.</p>
+      <p><b>Règles d'or.</b> Ne montre jamais le dos de ta carte. Ne dis pas ton mot : si on te demande « tu as le mot… ? », réponds seulement oui ou non.</p>
+      <p>Un souci, un indice introuvable ? L'orga a toutes les réponses.</p>
     </div>
     <button class="btn" id="helpGo">C'est parti</button>
   </div>
@@ -223,12 +258,29 @@ const WM = SPRIG.replace('<svg ', '<svg class="wm" ');
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !reduced) requestAnimationFrame(draw); });
 }
 
+let phase = 1;
+const phasesHTML = () => {
+  const st = i => i < phase ? 'done' : i === phase ? 'now' : '';
+  const sub = i => i < phase ? 'fait' : i === phase ? (i === 3 ? "c'est parti" : 'maintenant') : (i === 2 ? '17 décembre' : 'le jour J');
+  return `<ol class="phases" aria-label="Les étapes du jeu">
+    <li class="${st(1)}"><i>${phase > 1 ? '✓' : '1'}</i><b>Inscription</b>${sub(1)}</li>
+    <li class="${st(2)}"><i>${phase > 2 ? '✓' : '2'}</i><b>Ta carte</b>${phase === 2 ? '17 décembre' : sub(2)}</li>
+    <li class="${st(3)}"><i>3</i><b>La chasse</b>${phase === 3 ? 'le jour J' : sub(3)}</li></ol>`;
+};
 const brand = small => `<header class="brand${small ? ' small' : ''}"><h1>Secret Santa</h1>${small ? '' : '<p>Trouve le mot de ton Santa</p>'}<button class="howto" data-help>Comment ça marche ?</button></header>`;
 
 /* Bienvenue et mode d'emploi */
 const help = document.getElementById('help');
 let lastFocus = null;
-function openHelp(){ lastFocus = document.activeElement; help.hidden = false; help.querySelector('.sheet').scrollTop = 0; document.getElementById('helpX').focus({preventScroll: true}); }
+function setTags(){
+  const t = [['', ''], ['', ''], ['', '']];
+  if (phase === 1) t[0] = ['now', 'Maintenant'];
+  if (phase >= 2) t[0] = ['done', 'Fait'];
+  if (phase === 2) t[1] = ['', 'Prochaine étape'];
+  if (phase === 3) { t[1] = ['done', 'Ta carte est là']; t[2] = ['now', "C'est parti"]; }
+  t.forEach(([c, txt], i) => { const el = document.getElementById('tag' + (i + 1)); el.className = 'tag ' + c; el.textContent = txt; el.hidden = !txt; });
+}
+function openHelp(){ setTags(); lastFocus = document.activeElement; help.hidden = false; help.querySelector('.sheet').scrollTop = 0; document.getElementById('helpX').focus({preventScroll: true}); }
 function closeHelp(){ help.hidden = true; ls.set('ss_seen_help', '1'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
 document.getElementById('helpGo').onclick = closeHelp;
 document.getElementById('helpX').onclick = closeHelp;
@@ -247,12 +299,13 @@ async function startRegistration(msg){
 }
 
 function renderPick(step){
+  phase = 1;
   const title = step === 1 ? 'Qui es-tu ?' : 'À qui offres-tu ton cadeau ?';
   const sub = step === 1 ? 'Tape ton prénom ou ton nom, puis choisis-toi dans les suggestions.' : 'Tape le prénom ou le nom de la personne que tu as tirée au sort, puis choisis-la.';
-  app.innerHTML = brand() + `<section class="panel">
+  app.innerHTML = brand() + phasesHTML() + `<section class="panel">
     ${step === 2 ? '<button class="back-link" id="prev">‹ Retour</button>' : ''}
     ${step === 1 && notice ? `<p class="msg" style="margin:0 0 12px">${esc(notice)}</p>` : ''}
-    <p class="step">Étape ${step} sur 3</p><h2>${title}</h2><p class="note">${sub}</p>
+    <p class="step">Inscription · ${step === 1 ? 'ton nom' : 'ta personne'}</p><h2>${title}</h2><p class="note">${sub}</p>
     <input class="search" id="q" type="search" placeholder="Ex. Awa, Fall, Moussa N…" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-top:12px">
     <div class="list" id="list" role="listbox"></div></section>
     ${step === 1 ? '<button class="link" id="rec">J\'ai déjà une carte, j\'ai un code</button>' : ''}`;
@@ -280,9 +333,9 @@ function renderPick(step){
 }
 
 function renderConfirm(){
-  app.innerHTML = brand() + `<section class="panel">
+  app.innerHTML = brand() + phasesHTML() + `<section class="panel">
     <button class="back-link" id="prev">‹ Retour</button>
-    <p class="step">Étape 3 sur 3</p><h2>On vérifie</h2>
+    <p class="step">Inscription · vérification</p><h2>On vérifie</h2>
     <div class="who-box"><div><small>Tu es</small><b>${esc(me.name)}</b></div><div><small>Tu offres ton cadeau à</small><b>${esc(to.name)}</b></div></div>
     <p class="note" style="margin-top:12px">Personne d'autre ne verra ce choix, même pas l'orga.</p>
     <button class="btn" id="go">C'est bien ça</button><p class="msg" id="msg" role="alert"></p></section>`;
@@ -323,13 +376,21 @@ function renderError(text, retry){
 
 /* ---------- Attente ---------- */
 function renderWaiting(d){
-  current = 'waiting';
+  current = 'waiting'; phase = 2;
   const first = esc(String(d.name).split(' ')[0]);
-  app.innerHTML = brand() + `<div class="teaser"><span>?</span>${SPRIG}</div>
-    <section class="panel center"><p class="step">C'est noté</p><h2>Merci, ${first} !</h2>
-    <p>Ta carte apparaîtra ici dès que l'orga lancera le jeu. Garde cette page ou reviens sur le même lien.</p>
+  app.innerHTML = brand() + phasesHTML() + `<div class="teaser"><span>?</span>${SPRIG}</div>
+    <section class="panel center"><p class="step">Inscription validée</p><h2>Merci, ${first} !</h2>
+    <p>C'est tout pour l'instant. <b>Le 17 décembre</b>, au lancement du jeu, ta carte apparaîtra ici : reviens simplement sur ce lien.</p>
     <div class="codebox"><small>Ton code de secours</small><b>${esc(d.code)}</b></div>
     <p class="note">Si tu changes de téléphone, ce code te permet de retrouver ta carte.</p></section>
+    <section class="guide" style="margin-top:16px">
+      <h3>La suite, étape par étape</h3>
+      <ol class="steps">
+        <li><b>Le 17 décembre :</b> ta carte arrive, avec ton mot secret et les numéros des 3 indices à trouver. Au dos, 3 indices que tu gardes pour d'autres.</li>
+        <li><b>Le jour J :</b> tu cherches qui a tes indices, tu discutes avec chacun, tu devines le mot et tu trouves ton Santa.</li>
+      </ol>
+      <button class="btn ghost" data-help style="margin:4px 0 10px">Lire toutes les règles</button>
+    </section>
     <button class="link" id="undo">Je me suis trompé(e) dans mon inscription</button>`;
   document.getElementById('undo').onclick = undo;
 }
@@ -385,18 +446,21 @@ function actionsHTML(d){
 }
 
 function guideHTML(d){
-  const h = d.santa && d.santa.holders && d.santa.holders.length ? d.santa.holders : null;
-  const who = h ? (h.length > 1 ? 'les indices n° ' + h.slice(0, -1).map(esc).join(', ') + ' et ' + esc(h[h.length - 1]) : "l'indice n° " + esc(h[0])) : 'les indices notés sur ta carte';
-  const ask = h ? esc(h[0]) : '40';
-  return `<h3>Comment jouer</h3>
+  const h = d.santa && d.santa.holders && d.santa.holders.length ? d.santa.holders.map(esc) : null;
+  const mine = (d.duties || []).map(x => esc(x.num));
+  const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1] : a[0];
+  const step1 = h ? `Demande autour de toi : <b>« Qui a l'indice ${h[0]} ? »</b>${h.length > 1 ? ` Fais pareil pour ${h.length > 2 ? 'les indices' : "l'indice"} ${list(h.slice(1))}.` : ''}`
+                  : `Tes numéros d'indices apparaîtront sur ta carte dès que ton Santa sera inscrit.`;
+  return `<h3>Le jour J, étape par étape</h3>
     <ol class="steps">
-      <li><b>Trouve qui a ${who}.</b> Demande autour de toi : « Qui a l'indice ${ask} ? »</li>
-      <li><b>Discutez 3 minutes</b> sur la question écrite au dos de sa carte, puis il te lit la phrase.</li>
-      <li><b>Assemble les indices</b> : la langue, le sens, la première lettre. Demande autour de toi pour traduire.</li>
-      <li><b>Trouve qui a ce mot</b> sur sa carte : c'est ton Santa, il te remet ton cadeau.</li>
-      <li><b>Joue aussi pour les autres.</b> Quelqu'un cherche ton mot, « ${esc(d.word)} » : quand il te le dit, offre-lui ton cadeau.</li>
+      <li>${step1}</li>
+      <li>Quand tu trouves la personne, <b>discutez 3 minutes</b> sur la question écrite au dos de sa carte. Ensuite, elle te lit l'indice.</li>
+      <li>Avec tes 3 indices (la langue, le sens et la première lettre), <b>trouve le mot</b>. Demande de l'aide pour traduire.</li>
+      <li>Vérifie-le avec le bouton <b>« J'ai trouvé le mot de mon Santa »</b>.</li>
+      <li>Demande autour de toi : <b>« Tu as le mot… ? »</b>. La personne qui l'a, c'est ton Santa : elle te donne ton cadeau.</li>
+      <li><b>Joue aussi pour les autres.</b> ${mine.length ? `Quand on te demande ${mine.length > 1 ? 'les indices' : "l'indice"} ${list(mine)}, discute puis lis la phrase écrite au dos de ta carte.` : 'Au dos de ta carte, tu garderas des indices pour d\'autres.'} Et si quelqu'un te dit ton mot, « ${esc(d.word)} », donne-lui ton cadeau.</li>
     </ol>
-    <div class="rules"><p><b>Ne montre jamais le dos de ta carte</b> et ne dis pas ton mot. Si on te demande « tu as le mot… ? », réponds seulement oui ou non.</p><p>Un indice introuvable ? L'orga peut te le lire.</p></div>`;
+    <div class="rules"><p><b>Règles d'or.</b> Ne montre jamais le dos de ta carte. Ne dis pas ton mot : si on te demande « tu as le mot… ? », réponds seulement oui ou non.</p><p>Un indice introuvable ? L'orga peut te le lire.</p></div>`;
 }
 
 function renderCard(d, animate){
@@ -409,8 +473,8 @@ function renderCard(d, animate){
     document.getElementById('codeline').innerHTML = `Ton code de secours&nbsp;: <b>${esc(d.code)}</b>`;
     wireActions(d); return;
   }
-  current = 'card';
-  app.innerHTML = brand(true) + `
+  current = 'card'; phase = 3;
+  app.innerHTML = brand(true) + phasesHTML() + `
     <div class="scene" id="scene" role="button" tabindex="0" aria-label="Ta carte. Touche pour la retourner.">
       <div class="card" id="card"><div class="face front">${frontHTML(d)}</div><div class="face back">${backHTML(d)}</div></div>
     </div>
