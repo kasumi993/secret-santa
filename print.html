@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secret Santa · cartes à imprimer</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Bodoni+Moda:opsz,wght@6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FCF4EE;--terra:#B5714B;--terra-d:#94532f;--ink:#2E2622;--soft:#7A6A60;--rule:#E6CFBF;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+@page{size:A4 portrait;margin:0}
+html,body{background:#e9e2dc;color:var(--ink);font:500 16px/1.5 'Cormorant Garamond',Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{position:sticky;top:0;z-index:5;background:#fffdfb;border-bottom:1px solid var(--rule);padding:14px max(16px,4vw);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.bar h1{font:400 28px/1 'Italiana',serif;color:var(--terra-d);margin-right:auto}
+.bar p{font-size:15.5px;color:var(--soft);flex-basis:100%}
+.bar b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;padding:11px 18px;border-radius:10px;border:0;background:var(--terra);color:#fff;font:500 12px 'Bodoni Moda',serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:44px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--terra-d);border:1px solid var(--rule)}
+.warn{background:#fbe9e3;color:#a3361b;border-radius:10px;padding:8px 12px;font-size:15.5px}
+.pages{padding:24px 0 60px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.login{max-width:420px;margin:12vh auto;background:#fffdfb;border:1px solid var(--rule);border-radius:14px;padding:22px}
+.login input{width:100%;font:500 16px 'Cormorant Garamond',serif;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;margin:12px 0}
+.msg{color:#a3361b;margin-top:8px}
+
+/* Feuille A4 : 4 cartes A6, découpe au milieu */
+.sheet{width:210mm;height:297mm;background:#fff;position:relative;display:grid;grid-template-columns:105mm 105mm;grid-template-rows:148.5mm 148.5mm;box-shadow:0 6px 24px rgba(0,0,0,.18);overflow:hidden}
+.sheet .label{position:absolute;left:0;right:0;top:-20px;text-align:center;font:500 11px 'Bodoni Moda',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.sheet.front::before,.sheet.front::after{content:'';position:absolute;background:#E9DED6;z-index:2}
+.sheet.front::before{left:calc(105mm - .1mm);top:0;bottom:0;width:.2mm}
+.sheet.front::after{top:calc(148.5mm - .1mm);left:0;right:0;height:.2mm}
+.cell{position:relative;padding:5.5mm}
+.pc{position:relative;width:100%;height:100%;border-radius:3mm;background:var(--cream);border:.25mm solid var(--rule);overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:7mm 7mm 6mm}
+.pc.empty{background:#fff;border:0}
+.wm{position:absolute;right:-1mm;top:2%;height:96%;opacity:.06;pointer-events:none}
+.sp{position:absolute;pointer-events:none}
+.sp svg{height:100%;width:auto;display:block}
+.front .sp{left:5mm;top:5mm;height:22mm}
+.back .sp{right:5mm;bottom:4mm;height:14mm;transform:scaleX(-1)}
+.brandline{font:400 13pt 'Italiana',serif;color:var(--terra-d);position:relative}
+.who{font:500 7pt 'Bodoni Moda',serif;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin-top:4mm;position:relative}
+.word{font:400 var(--fs,38pt)/1.05 'Italiana',serif;color:var(--terra);margin-top:2.5mm;position:relative;white-space:nowrap}
+.mine{font:500 7.6pt/1.45 'Bodoni Moda',serif;color:var(--ink);margin-top:2mm;max-width:72mm;position:relative}
+.rule{width:34mm;height:.25mm;background:var(--rule);margin:6mm 0 5mm;flex:none}
+.lab{font:500 7pt 'Bodoni Moda',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);position:relative}
+.boxes{display:flex;gap:2.2mm;justify-content:center;margin:6.5mm 0 8mm;position:relative}
+.boxes i{display:block;width:var(--bw,6mm);border-bottom:.6mm solid var(--terra)}
+.holders{display:flex;gap:3mm;justify-content:center;margin-top:4mm;position:relative}
+.holders span{display:block;min-width:19mm;font:400 28pt/1 'Italiana',serif;color:var(--terra)}
+.holders small{display:block;font:500 6.5pt 'Bodoni Moda',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:1.2mm}
+.holders .org{font:500 8pt/1.2 'Bodoni Moda',serif;color:var(--soft);padding-top:4mm}
+.pending{font:italic 500 11.5pt/1.35 'Cormorant Garamond',serif;color:var(--soft);margin-top:7mm;position:relative}
+.foot{margin-top:auto;font:500 7.2pt/1.5 'Bodoni Moda',serif;color:var(--ink);max-width:70mm;position:relative}
+.back h2{font:400 19pt/1.08 'Italiana',serif;color:var(--terra);margin-top:1mm;position:relative}
+.back .mine{font-size:7.3pt;color:var(--soft);max-width:76mm}
+.duties{list-style:none;padding:0;width:100%;margin-top:4.5mm;text-align:left;position:relative}
+.duties li{border-top:.25mm solid var(--rule);padding:3mm 0}
+.duties li:last-child{border-bottom:.25mm solid var(--rule)}
+.duties b{display:block;font:500 7pt 'Bodoni Moda',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.duties em{display:block;font:italic 500 9pt/1.28 'Cormorant Garamond',serif;color:var(--soft);margin-top:.8mm}
+.duties span{display:block;font:600 11pt/1.22 'Cormorant Garamond',serif;color:var(--ink);margin-top:1mm}
+.duties .none{font:italic 500 10.5pt/1.35 'Cormorant Garamond',serif;color:var(--soft);text-align:center;padding:6mm 0}
+.duties.many li{padding:2mm 0}.duties.many em{font-size:8pt}.duties.many span{font-size:9.8pt}
+@media print{
+  html,body{background:#fff}
+  .bar{display:none}
+  .pages{padding:0;gap:0;display:block}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet .label{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const SB = 'https://hqlnloauzxqakajojyvm.supabase.co';
+const KEY = 'sb_publishable_3Gep6kfAfMS0wywqFrAXeA_JyKG17F9';
+const app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ss = { get(k){ try { return sessionStorage.getItem(k); } catch(e) { return null; } }, set(k, v){ try { sessionStorage.setItem(k, v); } catch(e) {} } };
+async function rpc(fn, args){
+  const r = await fetch(SB + '/rest/v1/rpc/' + fn, {method:'POST', headers:{'apikey':KEY, 'Content-Type':'application/json'}, body:JSON.stringify(args || {})});
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch(e) {}
+  if (!r.ok) { const e = new Error((j && j.message) || 'network'); e.code = (j && j.message) || 'network'; throw e; }
+  return j;
+}
+
+function sprig(){
+  const P0=[10,98], P1=[11,62], P2=[27,36], P3=[31,3];
+  const B = t => { const a=(1-t)**3, b=3*(1-t)**2*t, c=3*(1-t)*t*t, d=t**3; return [a*P0[0]+b*P1[0]+c*P2[0]+d*P3[0], a*P0[1]+b*P1[1]+c*P2[1]+d*P3[1]]; };
+  let leaves = '';
+  for (let i = 0; i < 9; i++) {
+    const t = .14 + .8 * i / 8, [x, y] = B(t), [x1, y1] = B(Math.max(0, t - .01)), [x2, y2] = B(Math.min(1, t + .01));
+    const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI + (i % 2 ? -50 : 50);
+    const L = 24 * (1 - .5 * t), W = L * .32;
+    leaves += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${ang.toFixed(1)})"><path d="M0 0C${L*.3} ${W} ${L*.75} ${W*.8} ${L} 0C${L*.75} ${-W*.8} ${L*.3} ${-W} 0 0Z" fill="#B5714B" fill-opacity=".1"/><path d="M${L*.08} 0C${L*.4} ${W*.12} ${L*.7} ${W*.05} ${L*.92} 0" fill="none"/></g>`;
+  }
+  return `<svg viewBox="-12 -6 62 108" fill="none" stroke="#B5714B" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M${P0} C${P1} ${P2} ${P3}"/>${leaves}</svg>`;
+}
+const SPRIG = sprig(), WM = SPRIG.replace('<svg ', '<svg class="wm" ');
+
+function front(c){
+  const L = String(c.word).length, fs = Math.min(38, 250 / Math.max(L, 1));
+  let santa;
+  if (!c.santa_len) santa = `<p class="pending">Ton Santa ne s'est pas inscrit.<br>Va voir l'orga.</p>`;
+  else {
+    const n = c.santa_len, bw = n > 8 ? 4.6 : 6;
+    const h = [0, 1, 2].map(i => c.holders[i] != null ? `<span><small>Indice</small>${esc(c.holders[i])}</span>` : `<span class="org">voir l'orga</span>`).join('');
+    santa = `<p class="lab">Ton Santa a le mot</p><div class="boxes" style="--bw:${bw}mm">${'<i></i>'.repeat(n)}</div>
+      <p class="lab">Les indices à trouver</p><div class="holders">${h}</div>`;
+  }
+  return `<div class="pc front">${WM}<div class="sp">${SPRIG}</div>
+    <p class="brandline">Secret Santa</p>
+    <p class="who">${esc(c.name)}</p>
+    <p class="word" style="--fs:${fs}pt">${esc(c.word)}</p>
+    <p class="mine">C'est ton mot. La personne qui le trouve est celle à qui tu offres.</p>
+    <div class="rule"></div>${santa}
+    <p class="foot">Demande autour de toi qui a ces indices, puis trouve qui a le mot&nbsp;: c'est ton Santa.</p></div>`;
+}
+function back(c){
+  const d = c.duties || [];
+  const items = d.length ? d.map(x => `<li><b>Indice n° ${esc(x.num)}</b><em>Son prix : ${esc(x.question)}</em><span>${esc(x.text)}</span></li>`).join('')
+    : `<li class="none">Pas d'indice à garder pour l'instant.</li>`;
+  return `<div class="pc back">${WM}<div class="sp">${SPRIG}</div>
+    <h2>Les indices que tu gardes</h2>
+    <p class="mine">Ces indices ne sont pas pour toi. Quand quelqu'un te demande un de ces numéros, fais-lui d'abord payer son prix, puis lis-lui la phrase. Tu te sens généreux&nbsp;? Tu peux aussi le donner gratuitement.</p>
+    <ul class="duties${d.length > 3 ? ' many' : ''}">${items}</ul></div>`;
+}
+
+function render(cards){
+  const complete = cards.filter(c => c.santa_len && c.holders.length === 3 && c.duties.length >= 3).length;
+  const sheets = [];
+  for (let i = 0; i < cards.length; i += 4) {
+    const g = cards.slice(i, i + 4); while (g.length < 4) g.push(null);
+    const n = sheets.length / 2 + 1;
+    sheets.push(`<div class="sheet front"><span class="label">Feuille ${n} · recto</span>${g.map(c => `<div class="cell">${c ? front(c) : '<div class="pc empty"></div>'}</div>`).join('')}</div>`);
+    const m = [g[1], g[0], g[3], g[2]];
+    sheets.push(`<div class="sheet back"><span class="label">Feuille ${n} · verso</span>${m.map(c => `<div class="cell">${c ? back(c) : '<div class="pc empty"></div>'}</div>`).join('')}</div>`);
+  }
+  app.innerHTML = `<div class="bar">
+      <h1>Cartes à imprimer</h1>
+      <a class="btn ghost" href="/admin">Retour</a>
+      <button class="btn" id="print">Imprimer ou enregistrer en PDF</button>
+      <p><b>${cards.length} cartes</b> sur ${sheets.length / 2} feuilles A4. <b>${complete}</b> cartes sont complètes${complete < cards.length ? ` : les ${cards.length - complete} autres attendent encore des inscriptions (leur Santa ou les gardiens de leurs indices). Imprime de préférence quand tout le monde est inscrit.` : '.'}</p>
+      <p>Réglages : A4, <b>recto verso, retournement sur le bord long</b>, échelle 100 %, marges « aucune », graphiques d'arrière-plan activés. Découpe ensuite au milieu, verticalement puis horizontalement, en suivant le trait très fin.</p>
+      <p class="warn">En lisant toutes les cartes, on peut deviner qui offre à qui. Si tu joues, confie l'impression à quelqu'un qui ne joue pas.</p>
+    </div>
+    <div class="pages">${sheets.join('')}</div>`;
+  document.getElementById('print').onclick = () => window.print();
+}
+
+async function load(pw){
+  app.innerHTML = '<p style="text-align:center;margin-top:20vh;color:#7A6A60">Préparation des cartes…</p>';
+  try { const cards = await rpc('admin_cards', {p_pw: pw}); ss.set('ss_admin', pw); await document.fonts.ready; render(cards); }
+  catch(e) {
+    if (e.code === 'bad_password') return login('Mot de passe incorrect.');
+    if (e.code === 'not_launched') return login("Le jeu n'est pas encore lancé : les cartes n'existent pas encore.", true);
+    login('Connexion impossible. Réessaie.');
+  }
+}
+function login(err, keep){
+  app.innerHTML = `<div class="login"><h1 style="font:400 28px 'Italiana',serif;color:#94532f">Cartes à imprimer</h1>
+    <p style="color:#7A6A60">Entre le mot de passe admin.</p>
+    <input type="password" id="pw" autocomplete="current-password"><button class="btn" id="go">Afficher les cartes</button>
+    <p class="msg">${err ? esc(err) : ''}</p><p style="margin-top:12px"><a href="/admin" style="color:#94532f">Retour à l'espace orga</a></p></div>`;
+  const go = () => load(document.getElementById('pw').value);
+  document.getElementById('go').onclick = go;
+  document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  if (keep && ss.get('ss_admin')) document.getElementById('pw').value = ss.get('ss_admin');
+}
+window.__render = render;
+const pw = ss.get('ss_admin');
+if (pw) load(pw); else login();
+}
+</script>
+</body>
+</html>

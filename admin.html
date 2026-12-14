@@ -228,6 +228,7 @@ function renderTop(){
       <p><span class="status ${launched ? 'on' : ''}">${launched ? (s.finale ? 'Finale ouverte' : 'Jeu lancé') : 'Inscriptions en cours'}</span></p>
       ${launched ? `<p class="note">Lancé ${esc(fmt(s.launched_at))}. Les retardataires peuvent encore s'inscrire : leur carte se crée tout de suite.</p>
           <button class="btn ${s.finale ? 'ghost' : ''}" id="fin">${s.finale ? 'Fermer la finale' : 'Ouvrir la finale'}</button>
+          <a class="btn ghost" href="/print" style="text-decoration:none">Imprimer les cartes</a>
           <button class="btn danger" id="unlaunch">Annuler le lancement</button>
           <p class="note">Annuler efface les cartes et les indices, mais garde les inscriptions. Pratique après un test.</p>
           <div><p class="lbl">Lire un indice</p><div class="linkbox"><input id="cnum" type="number" min="1" inputmode="numeric" placeholder="Numéro de l'indice"><button class="btn ghost" id="cgo">Lire</button></div>
