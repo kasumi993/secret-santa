@@ -195,23 +195,27 @@ async function startRegistration(){
 
 function renderPick(step){
   const title = step === 1 ? 'Qui es-tu ?' : 'À qui offres-tu ton cadeau ?';
-  const sub = step === 1 ? 'Choisis ton nom dans la liste.' : 'Choisis la personne que tu as tirée au sort.';
+  const sub = step === 1 ? 'Tape ton prénom ou ton nom, puis choisis-toi dans les suggestions.' : 'Tape le prénom ou le nom de la personne que tu as tirée au sort, puis choisis-la.';
   app.innerHTML = brand() + `<section class="panel">
     ${step === 2 ? '<button class="back-link" id="prev">‹ Retour</button>' : ''}
     <p class="step">Étape ${step} sur 3</p><h2>${title}</h2><p class="note">${sub}</p>
-    <input class="search" id="q" type="search" placeholder="Tape un prénom ou un nom" autocomplete="off" style="margin-top:12px">
+    <input class="search" id="q" type="search" placeholder="Ex. Awa, Fall, Moussa N…" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-top:12px">
     <div class="list" id="list" role="listbox"></div></section>
     ${step === 1 ? '<button class="link" id="rec">J\'ai déjà une carte, j\'ai un code</button>' : ''}`;
   const list = document.getElementById('list'), q = document.getElementById('q');
   const draw = () => {
-    const f = norm(q.value.trim());
-    const items = names.filter(n => (step === 1 || n.id !== me.id) && (!f || norm(n.name).includes(f)));
+    const toks = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+    if (!toks.length) { list.innerHTML = `<p class="empty">${names.length ? 'Les suggestions apparaîtront ici dès la première lettre.' : "La liste n'est pas encore prête. Reviens un peu plus tard."}</p>`; return; }
+    const items = names.filter(n => step === 1 || n.id !== me.id).filter(n => {
+      const w = norm(n.name).split(/[\s-]+/);
+      return toks.every(t => w.some(x => x.startsWith(t)));
+    }).slice(0, 8);
     list.innerHTML = items.length ? items.map(n => {
       const off = step === 1 && n.registered;
       return `<button data-id="${n.id}" ${off ? 'disabled' : ''}><span>${esc(n.name)}</span>${off ? '<small>déjà inscrit</small>' : ''}</button>`;
     }).join('') : `<p class="empty">${names.length ? 'Aucun nom ne correspond.' : "La liste n'est pas encore prête. Reviens un peu plus tard."}</p>`;
   };
-  q.addEventListener('input', draw); draw();
+  q.addEventListener('input', draw); draw(); if (step === 2) q.focus();
   list.addEventListener('click', e => {
     const b = e.target.closest('button[data-id]'); if (!b || b.disabled) return;
     const n = names.find(x => x.id === +b.dataset.id);
