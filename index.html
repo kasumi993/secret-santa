@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Secret Santa</title>
+<meta name="description" content="Le jeu du Secret Santa du séminaire : trouve le mot de ton Santa.">
+<meta name="theme-color" content="#4a2418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Bodoni+Moda:opsz,wght@6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--light:#F7E9DC;--gold:#F0C29C;--cream:#FCF4EE;--terra:#B5714B;--terra-d:#94532f;--ink:#2E2622;--soft:#7A6A60;--rule:#E6CFBF;color-scheme:light}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{min-height:100%}
+body{background:#3a1c12 radial-gradient(120% 75% at 50% 28%,#94502f 0%,#5e2d1c 55%,#2b130b 100%) fixed;color:var(--light);font:500 17px/1.5 'Cormorant Garamond',Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 26px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 28px) max(16px,env(safe-area-inset-left,0px))}
+.brand{text-align:center;margin-bottom:22px}
+.brand h1{font:400 clamp(42px,13vw,58px)/1 'Italiana',serif;color:var(--light)}
+.brand p{font:500 11px/1.5 'Bodoni Moda',serif;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:10px}
+.brand.small h1{font-size:30px}
+.brand.small{margin-bottom:14px}
+.panel{background:var(--cream);color:var(--ink);border-radius:16px;padding:22px 18px;box-shadow:0 22px 50px rgba(20,6,2,.38)}
+.step{font:500 11.5px 'Bodoni Moda',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.panel h2{font:400 31px/1.1 'Italiana',serif;color:var(--terra-d);margin:8px 0 12px}
+.panel p{font-size:18px;line-height:1.45}
+.panel p+p{margin-top:10px}
+.search{width:100%;font:500 17px 'Cormorant Garamond',serif;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink);outline:none}
+.search:focus{border-color:var(--terra)}
+.list{margin-top:10px;max-height:min(52vh,480px);overflow:auto;border-top:1px solid var(--rule);-webkit-overflow-scrolling:touch}
+.list button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:13px 6px;font:600 19px 'Cormorant Garamond',serif;color:var(--ink);cursor:pointer}
+.list button:hover,.list button:focus-visible{background:#f5e4d7;outline:none}
+.list button[disabled]{color:#b9aba1;cursor:default;background:none}
+.list small{font:500 10.5px 'Bodoni Moda',serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.empty{padding:16px 6px;color:var(--soft);font-style:italic}
+.btn{display:block;width:100%;padding:15px;border-radius:12px;border:0;background:var(--terra);color:#fff;font:500 13px 'Bodoni Moda',serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-top:12px}
+.btn:hover{background:var(--terra-d)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--terra);border:1px solid var(--rule)}
+.link{background:none;border:0;color:var(--gold);font:500 17px 'Cormorant Garamond',serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin:18px auto 0;display:block}
+.panel .link{color:var(--terra);margin-top:14px}
+.back-link{background:none;border:0;color:var(--terra);font:500 16px 'Cormorant Garamond',serif;cursor:pointer;padding:0;margin-bottom:6px}
+.msg{font-size:17px;color:#a3361b;margin-top:10px}
+.who-box{border:1px solid var(--rule);border-radius:12px;padding:14px;margin:6px 0 4px;background:#fff}
+.who-box div+div{margin-top:8px}
+.who-box small{display:block;font:500 10.5px 'Bodoni Moda',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.who-box b{font:600 21px 'Cormorant Garamond',serif}
+.note{font-size:16px!important;color:var(--soft)}
+.codebox{margin:14px 0 6px;padding:12px;border:1px dashed var(--terra);border-radius:12px;text-align:center}
+.codebox small{display:block;font:500 10.5px 'Bodoni Moda',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.codebox b{font:500 26px 'Bodoni Moda',serif;letter-spacing:.22em;color:var(--terra-d)}
+.teaser{width:150px;height:210px;margin:6px auto 22px;border-radius:12px;background:var(--cream);box-shadow:0 20px 40px rgba(20,6,2,.4);display:grid;place-items:center;position:relative;overflow:hidden;animation:float 4s ease-in-out infinite}
+.teaser span{font:400 64px 'Italiana',serif;color:var(--terra)}
+.teaser svg{position:absolute;left:12px;bottom:10px;height:62px}
+@keyframes float{50%{transform:translateY(-8px) rotate(-2deg)}}
+.center{text-align:center}
+
+/* La carte */
+.scene{width:min(88vw,360px);margin:4px auto 0;container-type:inline-size;perspective:1500px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.card{position:relative;width:100%;aspect-ratio:5/7.6;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4cqw;background:var(--cream);color:var(--ink);overflow:hidden;box-shadow:0 30px 60px rgba(20,6,2,.5);padding:6.5cqw 7cqw 6cqw;display:flex;flex-direction:column;align-items:center;text-align:center}
+.back{transform:rotateY(180deg)}
+.wm{position:absolute;right:-2cqw;top:1%;height:97%;opacity:.055;pointer-events:none}
+.sp{position:absolute;pointer-events:none}
+.sp svg{height:100%;width:auto;display:block}
+.front .sp{left:5.5cqw;top:4.5cqw;height:24cqw}
+.back .sp{right:5cqw;bottom:3.5cqw;height:15cqw;transform:scaleX(-1)}
+.front::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.6) 50%,transparent 64%);transform:translateX(-130%);pointer-events:none}
+.card.shine .front::after{animation:sweep 1.2s ease-out forwards}
+@keyframes sweep{to{transform:translateX(130%)}}
+.num{align-self:flex-end;font:500 3.7cqw 'Bodoni Moda',serif;letter-spacing:.12em;color:var(--terra);border:1px solid var(--rule);border-radius:99px;padding:1.2cqw 3.2cqw;position:relative}
+.who{font:500 2.9cqw 'Bodoni Moda',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);margin-top:4cqw;position:relative}
+.word{font:400 var(--fs,17cqw)/1.05 'Italiana',serif;color:var(--terra);margin-top:3.5cqw;position:relative;white-space:nowrap}
+.mine{font:500 3.5cqw/1.45 'Bodoni Moda',serif;color:var(--ink);margin-top:2.5cqw;max-width:76cqw;position:relative}
+.rule{width:38cqw;height:1px;background:var(--rule);margin:7cqw 0 6.5cqw;flex:none}
+.lab{font:500 3.2cqw 'Bodoni Moda',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);position:relative}
+.boxes{display:flex;gap:var(--gap,2.4cqw);justify-content:center;margin:7cqw 0 9cqw;position:relative}
+.boxes i{display:block;width:var(--bw,6.5cqw);border-bottom:.7cqw solid var(--terra)}
+.holders{display:flex;gap:3cqw;justify-content:center;margin-top:4.5cqw;position:relative}
+.holders span{display:block;min-width:20cqw;font:400 12.5cqw/1 'Italiana',serif;color:var(--terra)}
+.holders small{display:block;font:500 2.8cqw 'Bodoni Moda',serif;letter-spacing:.14em;color:var(--soft);margin-bottom:1.2cqw}
+.holders .org{font:500 3.4cqw/1.2 'Bodoni Moda',serif;color:var(--soft);padding-top:4cqw}
+.foot{margin-top:auto;font:500 3.2cqw/1.5 'Bodoni Moda',serif;color:var(--ink);letter-spacing:.03em;max-width:72cqw;position:relative}
+.pending{font:italic 500 5cqw/1.35 'Cormorant Garamond',serif;color:var(--soft);margin-top:7cqw;position:relative}
+.stamp{position:absolute;top:36%;right:4cqw;transform:rotate(-11deg);border:.5cqw solid var(--terra);color:var(--terra);font:500 3.2cqw 'Bodoni Moda',serif;letter-spacing:.2em;text-transform:uppercase;padding:1.4cqw 2.8cqw;border-radius:2cqw;background:rgba(252,244,238,.85)}
+.back h2{font:400 7.6cqw/1.08 'Italiana',serif;color:var(--terra);margin-top:2cqw;position:relative}
+.back .mine{font-size:3.3cqw;color:var(--soft);max-width:80cqw}
+.duties{list-style:none;padding:0;width:100%;margin-top:4.5cqw;text-align:left;position:relative}
+.duties li{border-top:1px solid var(--rule);padding:3cqw 0}
+.duties li:last-child{border-bottom:1px solid var(--rule)}
+.duties b{display:block;font:500 3cqw 'Bodoni Moda',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.duties em{display:block;font:italic 500 4cqw/1.28 'Cormorant Garamond',serif;color:var(--soft);margin-top:.8cqw}
+.duties span{display:block;font:600 4.8cqw/1.2 'Cormorant Garamond',serif;color:var(--ink);margin-top:1cqw}
+.duties .none{font:italic 500 4.4cqw/1.35 'Cormorant Garamond',serif;color:var(--soft);text-align:center;padding:5cqw 0}
+.duties.many li{padding:2cqw 0}
+.duties.many em{font-size:3.4cqw}
+.duties.many span{font-size:4.2cqw}
+.hint{text-align:center;font:500 11px 'Bodoni Moda',serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:18px 0 16px}
+.actions{background:rgba(252,244,238,.96);color:var(--ink);border-radius:16px;padding:16px;box-shadow:0 16px 40px rgba(20,6,2,.3)}
+.actions p{font-size:18px;line-height:1.4}
+.actions .btn:first-child{margin-top:0}
+.row{display:flex;gap:8px;margin-top:10px}
+.row .search{flex:1}
+.row .btn{width:auto;margin:0;padding:0 18px}
+.ok{color:#2f6b3a;font-weight:600}
+.code{text-align:center;font:500 15px 'Cormorant Garamond',serif;color:var(--gold);margin-top:16px;opacity:.9}
+.code b{font:500 14px 'Bodoni Moda',serif;letter-spacing:.2em}
+.offline{text-align:center;font-size:15px;color:var(--gold);margin-top:8px}
+.loading{margin:auto;text-align:center;color:var(--gold);font:500 12px 'Bodoni Moda',serif;letter-spacing:.24em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.teaser{animation:none}.card.shine .front::after{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main id="app"><p class="loading">Chargement…</p></main>
+<script>
+{
+const SB = 'https://hqlnloauzxqakajojyvm.supabase.co';
+const KEY = 'sb_publishable_3Gep6kfAfMS0wywqFrAXeA_JyKG17F9';
+const app = document.getElementById('app');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const ls = {
+  get(k){ try { return localStorage.getItem(k); } catch(e) { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch(e) {} },
+  del(k){ try { localStorage.removeItem(k); } catch(e) {} },
+  json(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e) { return null; } }
+};
+const DIA = new RegExp('[' + String.fromCharCode(768) + '-' + String.fromCharCode(879) + ']', 'g');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).normalize('NFD').replace(DIA, '').toLowerCase();
+
+async function rpc(fn, args){
+  const r = await fetch(SB + '/rest/v1/rpc/' + fn, {method:'POST', headers:{'apikey':KEY, 'Content-Type':'application/json'}, body:JSON.stringify(args || {})});
+  const t = await r.text();
+  let j = null; try { j = t ? JSON.parse(t) : null; } catch(e) {}
+  if (!r.ok) { const e = new Error((j && j.message) || ('http_' + r.status)); e.code = (j && j.message) || 'network'; throw e; }
+  return j;
+}
+const ERR = {
+  already_registered: "Ce nom est déjà inscrit. Si c'est toi, utilise ton code de secours, ou demande à l'orga de réinitialiser ton inscription.",
+  recipient_taken: "Cette personne a déjà été choisie par quelqu'un d'autre. Vérifie ton tirage, ou parle à l'orga.",
+  same_person: "Tu ne peux pas t'offrir un cadeau à toi-même.",
+  unknown_person: "Ce nom n'existe plus dans la liste. Recharge la page.",
+  unknown_code: "Ce code ne correspond à aucune carte. Vérifie les lettres.",
+  not_enough_words: "Il manque des mots dans le jeu. Préviens l'orga.",
+  no_santa: "Ton Santa ne s'est pas encore inscrit.",
+  not_finale: "La révélation n'est pas encore ouverte.",
+  network: "Pas de connexion. Réessaie dans un instant."
+};
+const errMsg = e => ERR[e && e.code] || "Oups, quelque chose n'a pas marché. Réessaie.";
+
+/* Brin botanique, dessiné à partir d'une courbe */
+function sprig(){
+  const P0=[10,98], P1=[11,62], P2=[27,36], P3=[31,3];
+  const B = t => { const a=(1-t)**3, b=3*(1-t)**2*t, c=3*(1-t)*t*t, d=t**3; return [a*P0[0]+b*P1[0]+c*P2[0]+d*P3[0], a*P0[1]+b*P1[1]+c*P2[1]+d*P3[1]]; };
+  let leaves = '';
+  for (let i = 0; i < 9; i++) {
+    const t = .14 + .8 * i / 8, [x, y] = B(t), [x1, y1] = B(Math.max(0, t - .01)), [x2, y2] = B(Math.min(1, t + .01));
+    const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI + (i % 2 ? -50 : 50);
+    const L = 24 * (1 - .5 * t), W = L * .32;
+    leaves += `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${ang.toFixed(1)})"><path d="M0 0C${L*.3} ${W} ${L*.75} ${W*.8} ${L} 0C${L*.75} ${-W*.8} ${L*.3} ${-W} 0 0Z" fill="#B5714B" fill-opacity=".1"/><path d="M${L*.08} 0C${L*.4} ${W*.12} ${L*.7} ${W*.05} ${L*.92} 0" fill="none"/></g>`;
+  }
+  return `<svg viewBox="-12 -6 62 108" fill="none" stroke="#B5714B" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M${P0} C${P1} ${P2} ${P3}"/>${leaves}</svg>`;
+}
+const SPRIG = sprig();
+const WM = SPRIG.replace('<svg ', '<svg class="wm" ');
+
+/* Ciel pailleté */
+{
+  const cv = document.getElementById('sky'), cx = cv.getContext('2d'); let W, H, P = [], d = 1;
+  const size = () => { d = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * d; H = cv.height = innerHeight * d;
+    P = Array.from({length: 70}, () => ({x: Math.random() * W, y: Math.random() * H, r: (.6 + Math.random() * 1.7) * d, v: (8 + Math.random() * 24) * d, ph: Math.random() * 6.28, dr: (4 + Math.random() * 12) * d, tw: 1 + Math.random() * 2})); };
+  const draw = t => { t /= 1000; cx.clearRect(0, 0, W, H);
+    for (const p of P) { const y = (p.y + p.v * t) % (H + 20) - 10, x = p.x + Math.sin(t * .6 + p.ph) * p.dr, a = .14 + .38 * (.5 + .5 * Math.sin(t * p.tw + p.ph));
+      cx.beginPath(); cx.arc(x, y, p.r, 0, 6.283); cx.fillStyle = 'rgba(246,214,168,' + a.toFixed(3) + ')'; cx.fill(); }
+    if (!reduced && !document.hidden) requestAnimationFrame(draw); };
+  size(); addEventListener('resize', size); requestAnimationFrame(draw);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !reduced) requestAnimationFrame(draw); });
+}
+
+const brand = small => `<header class="brand${small ? ' small' : ''}"><h1>Secret Santa</h1>${small ? '' : '<p>Trouve le mot de ton Santa</p>'}</header>`;
+
+/* ---------- Inscription ---------- */
+let names = [], me = null, to = null, timer = null, current = null;
+
+async function startRegistration(){
+  clearTimeout(timer); current = null;
+  app.innerHTML = brand() + '<p class="loading">Chargement des noms…</p>';
+  try { names = await rpc('list_names'); } catch(e) { return renderError(errMsg(e), startRegistration); }
+  me = null; to = null; renderPick(1);
+}
+
+function renderPick(step){
+  const title = step === 1 ? 'Qui es-tu ?' : 'À qui offres-tu ton cadeau ?';
+  const sub = step === 1 ? 'Choisis ton nom dans la liste.' : 'Choisis la personne que tu as tirée au sort.';
+  app.innerHTML = brand() + `<section class="panel">
+    ${step === 2 ? '<button class="back-link" id="prev">‹ Retour</button>' : ''}
+    <p class="step">Étape ${step} sur 3</p><h2>${title}</h2><p class="note">${sub}</p>
+    <input class="search" id="q" type="search" placeholder="Tape un prénom ou un nom" autocomplete="off" style="margin-top:12px">
+    <div class="list" id="list" role="listbox"></div></section>
+    ${step === 1 ? '<button class="link" id="rec">J\'ai déjà une carte, j\'ai un code</button>' : ''}`;
+  const list = document.getElementById('list'), q = document.getElementById('q');
+  const draw = () => {
+    const f = norm(q.value.trim());
+    const items = names.filter(n => (step === 1 || n.id !== me.id) && (!f || norm(n.name).includes(f)));
+    list.innerHTML = items.length ? items.map(n => {
+      const off = step === 1 && n.registered;
+      return `<button data-id="${n.id}" ${off ? 'disabled' : ''}><span>${esc(n.name)}</span>${off ? '<small>déjà inscrit</small>' : ''}</button>`;
+    }).join('') : `<p class="empty">${names.length ? 'Aucun nom ne correspond.' : "La liste n'est pas encore prête. Reviens un peu plus tard."}</p>`;
+  };
+  q.addEventListener('input', draw); draw();
+  list.addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]'); if (!b || b.disabled) return;
+    const n = names.find(x => x.id === +b.dataset.id);
+    if (step === 1) { me = n; renderPick(2); } else { to = n; renderConfirm(); }
+  });
+  if (step === 2) document.getElementById('prev').onclick = () => renderPick(1);
+  if (step === 1) document.getElementById('rec').onclick = renderRecover;
+}
+
+function renderConfirm(){
+  app.innerHTML = brand() + `<section class="panel">
+    <button class="back-link" id="prev">‹ Retour</button>
+    <p class="step">Étape 3 sur 3</p><h2>On vérifie</h2>
+    <div class="who-box"><div><small>Tu es</small><b>${esc(me.name)}</b></div><div><small>Tu offres ton cadeau à</small><b>${esc(to.name)}</b></div></div>
+    <p class="note" style="margin-top:12px">Personne d'autre ne verra ce choix, même pas l'orga.</p>
+    <button class="btn" id="go">C'est bien ça</button><p class="msg" id="msg" role="alert"></p></section>`;
+  document.getElementById('prev').onclick = () => renderPick(2);
+  document.getElementById('go').onclick = async ev => {
+    const b = ev.currentTarget; b.disabled = true; b.textContent = 'Un instant…';
+    try {
+      const r = await rpc('register', {p_participant: me.id, p_recipient: to.id});
+      ls.set('ss_token', r.token); ls.del('ss_card');
+      boot();
+    } catch(e) {
+      document.getElementById('msg').textContent = errMsg(e);
+      b.disabled = false; b.textContent = "C'est bien ça";
+    }
+  };
+}
+
+function renderRecover(){
+  clearTimeout(timer); current = null;
+  app.innerHTML = brand() + `<section class="panel">
+    <button class="back-link" id="prev">‹ Retour</button>
+    <h2>Retrouver ma carte</h2><p class="note">Entre le code de secours que l'appli t'a donné à l'inscription.</p>
+    <div class="row"><input class="search" id="code" maxlength="8" placeholder="Ex. K7P2QX" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:.15em"><button class="btn" id="go">OK</button></div>
+    <p class="msg" id="msg" role="alert"></p></section>`;
+  document.getElementById('prev').onclick = startRegistration;
+  const go = async () => {
+    try { const r = await rpc('recover', {p_code: document.getElementById('code').value}); ls.set('ss_token', r.token); ls.del('ss_card'); boot(); }
+    catch(e) { document.getElementById('msg').textContent = errMsg(e); }
+  };
+  document.getElementById('go').onclick = go;
+  document.getElementById('code').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+}
+
+function renderError(text, retry){
+  app.innerHTML = brand() + `<section class="panel center"><h2>Oups</h2><p>${esc(text)}</p><button class="btn" id="re">Réessayer</button></section>`;
+  document.getElementById('re').onclick = retry;
+}
+
+/* ---------- Attente ---------- */
+function renderWaiting(d){
+  current = 'waiting';
+  const first = esc(String(d.name).split(' ')[0]);
+  app.innerHTML = brand() + `<div class="teaser"><span>?</span>${SPRIG}</div>
+    <section class="panel center"><p class="step">C'est noté</p><h2>Merci, ${first} !</h2>
+    <p>Ta carte apparaîtra ici dès que l'orga lancera le jeu. Garde cette page ou reviens sur le même lien.</p>
+    <div class="codebox"><small>Ton code de secours</small><b>${esc(d.code)}</b></div>
+    <p class="note">Si tu changes de téléphone, ce code te permet de retrouver ta carte.</p></section>`;
+}
+
+/* ---------- Carte ---------- */
+function frontHTML(d){
+  const s = d.santa, L = String(d.word).length;
+  const fs = Math.min(17, 112 / Math.max(L, 1));
+  let santa;
+  if (!s) santa = `<p class="pending">Ton Santa ne s'est pas encore inscrit.<br>Reviens un peu plus tard.</p>`;
+  else {
+    const n = s.length || 0, bw = n > 8 ? 5 : 6.5, gap = n > 8 ? 1.8 : 2.4;
+    const boxes = Array.from({length: n}, () => '<i></i>').join('');
+    const h = [0, 1, 2].map(i => s.holders && s.holders[i] != null
+      ? `<span><small>N°</small>${esc(s.holders[i])}</span>` : `<span class="org">l'orga</span>`).join('');
+    santa = `<p class="lab">Ton Santa a le mot</p><div class="boxes" style="--bw:${bw}cqw;--gap:${gap}cqw" aria-label="${n} lettres">${boxes}</div>
+      <p class="lab">Tes indices t'attendent chez</p><div class="holders">${h}</div>`;
+  }
+  return `${WM}
+    <div class="sp">${SPRIG}</div>
+    <span class="num">N° ${esc(d.number)}</span>
+    <p class="who">${esc(d.name)}</p>
+    <p class="word" style="--fs:${fs}cqw">${esc(d.word)}</p>
+    <p class="mine">C'est ton mot. La personne qui le trouve est celle à qui tu offres.</p>
+    <div class="rule"></div>${santa}
+    <p class="foot">Trouve le mot, puis la personne qui l'a&nbsp;: c'est ton Santa.</p>
+    ${d.found ? '<span class="stamp">Mot trouvé</span>' : ''}`;
+}
+function backHTML(d){
+  const list = (d.duties || []);
+  const items = list.length ? list.map(x => `<li><b>Pour le n° ${esc(x.for)}</b><em>${esc(x.question)}</em><span>${esc(x.text)}</span></li>`).join('')
+    : `<li class="none">Tu n'as pas encore d'indice à garder.<br>Reviens un peu plus tard.</li>`;
+  return `${WM}
+    <div class="sp">${SPRIG}</div>
+    <h2>Les indices que tu gardes</h2>
+    <p class="mine">Ne montre jamais cette face. Quand quelqu'un te donne son numéro, discutez 3&nbsp;minutes sur la question, puis lis-lui son indice.</p>
+    <ul class="duties${list.length > 3 ? ' many' : ''}">${items}</ul>`;
+}
+function actionsHTML(d){
+  let a = '';
+  if (!d.santa) a = `<p>Dès que ton Santa sera inscrit, tes indices apparaîtront sur ta carte.</p>`;
+  else if (d.found) a = `<p class="ok">Tu as trouvé le mot de ton Santa.</p><p>Il ne te reste qu'à trouver la personne qui l'a sur sa carte.</p>`;
+  else a = `<button class="btn" id="open">J'ai trouvé le mot de mon Santa</button>
+    <div id="guess" hidden><div class="row"><input class="search" id="g" placeholder="Le mot" autocomplete="off" autocapitalize="none"><button class="btn" id="chk">Vérifier</button></div></div>`;
+  if (d.finale && d.santa) a += `<button class="btn ghost" id="rev">Révéler mon Santa</button>`;
+  return a + `<p class="msg" id="amsg" role="status"></p>`;
+}
+
+function renderCard(d, animate){
+  const existing = current === 'card' && document.getElementById('card');
+  if (existing) {
+    existing.querySelector('.front').innerHTML = frontHTML(d);
+    existing.querySelector('.back').innerHTML = backHTML(d);
+    document.getElementById('actions').innerHTML = actionsHTML(d);
+    document.getElementById('codeline').innerHTML = `Ton code de secours&nbsp;: <b>${esc(d.code)}</b>`;
+    wireActions(d); return;
+  }
+  current = 'card';
+  app.innerHTML = brand(true) + `
+    <div class="scene" id="scene" role="button" tabindex="0" aria-label="Ta carte. Touche pour la retourner.">
+      <div class="card" id="card"><div class="face front">${frontHTML(d)}</div><div class="face back">${backHTML(d)}</div></div>
+    </div>
+    <p class="hint">Touche la carte pour la retourner</p>
+    <section class="actions" id="actions">${actionsHTML(d)}</section>
+    <p class="code" id="codeline">Ton code de secours&nbsp;: <b>${esc(d.code)}</b></p>
+    <p class="offline" id="off" hidden>Hors ligne : carte enregistrée sur ton téléphone.</p>`;
+  const card = document.getElementById('card'), scene = document.getElementById('scene');
+  let busy = false;
+  if (animate && !reduced && card.animate) {
+    busy = true;
+    scene.animate([{opacity: 0}, {opacity: 1}], {duration: 450, easing: 'ease-out'});
+    const an = card.animate([
+      {transform: 'translateY(16vh) rotateY(-540deg) scale(.45)'},
+      {transform: 'translateY(0) rotateY(0deg) scale(1)'}
+    ], {duration: 2000, easing: 'cubic-bezier(.16,.84,.3,1)'});
+    an.onfinish = () => { busy = false; card.classList.add('shine'); };
+  }
+  const flip = () => { if (!busy) card.classList.toggle('flipped'); };
+  scene.addEventListener('click', flip);
+  scene.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  wireActions(d);
+}
+
+function wireActions(d){
+  const msg = () => document.getElementById('amsg');
+  const open = document.getElementById('open');
+  if (open) open.onclick = () => { document.getElementById('guess').hidden = false; open.hidden = true; document.getElementById('g').focus(); };
+  const chk = document.getElementById('chk');
+  if (chk) {
+    const go = async () => {
+      const g = document.getElementById('g').value.trim(); if (!g) return;
+      chk.disabled = true;
+      try {
+        const r = await rpc('check_word', {p_token: ls.get('ss_token'), p_guess: g});
+        if (r.ok) { d.found = true; ls.set('ss_card', JSON.stringify(d)); renderCard(d, false); }
+        else msg().textContent = "Ce n'est pas ça. Vérifie l'orthographe ou retourne voir tes indices.";
+      } catch(e) { msg().textContent = errMsg(e); }
+      chk.disabled = false;
+    };
+    chk.onclick = go;
+    document.getElementById('g').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  }
+  const rev = document.getElementById('rev');
+  if (rev) rev.onclick = async () => {
+    try { const r = await rpc('reveal_santa', {p_token: ls.get('ss_token')});
+      rev.outerHTML = `<p style="margin-top:12px">Ton Santa, c'est <b>${esc(r.name)}</b> (n° ${esc(r.number)}), avec le mot <b>${esc(r.word)}</b>.</p>`; }
+    catch(e) { msg().textContent = errMsg(e); }
+  };
+}
+
+/* ---------- Démarrage et rafraîchissement ---------- */
+function show(d, animate){
+  if (d.status === 'waiting') { if (current !== 'waiting') renderWaiting(d); }
+  else renderCard(d, animate);
+}
+async function refresh(first){
+  const tok = ls.get('ss_token'); if (!tok) return;
+  try {
+    const d = await rpc('get_card', {p_token: tok});
+    const wasWaiting = current !== 'card';
+    ls.set('ss_card', JSON.stringify(d));
+    show(d, first || (wasWaiting && d.status === 'ready'));
+    const off = document.getElementById('off'); if (off) off.hidden = true;
+  } catch(e) {
+    if (e.code === 'unknown_token') { ls.del('ss_token'); ls.del('ss_card'); return startRegistration(); }
+    if (!current) return renderError(errMsg(e), () => refresh(true));
+    const off = document.getElementById('off'); if (off) off.hidden = false;
+  }
+  clearTimeout(timer);
+  timer = setTimeout(() => refresh(false), current === 'waiting' ? 15000 : 60000);
+}
+function boot(){
+  clearTimeout(timer); current = null;
+  const tok = ls.get('ss_token');
+  if (!tok) return startRegistration();
+  const cached = ls.json('ss_card');
+  if (cached && cached.status) { show(cached, cached.status === 'ready'); refresh(false); }
+  else { app.innerHTML = brand() + '<p class="loading">Chargement de ta carte…</p>'; refresh(true); }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ls.get('ss_token') && current) refresh(false); });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+boot();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Secret Santa · orga</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Bodoni+Moda:opsz,wght@6..96,500&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6EDE5;--paper:#FFFDFB;--terra:#B5714B;--terra-d:#94532f;--ink:#2E2622;--soft:#7A6A60;--rule:#E6D3C5;--good:#2f6b3a;--bad:#a3361b;color-scheme:light}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.5 'Cormorant Garamond',Georgia,serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:28px max(16px,4vw) 60px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding-bottom:18px;border-bottom:1px solid var(--rule);margin-bottom:24px}
+header h1{font:400 40px/1 'Italiana',serif;color:var(--terra-d)}
+header span{font:500 11px 'Bodoni Moda',serif;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:20px}
+h2{font:400 26px/1.15 'Italiana',serif;color:var(--terra-d);margin-bottom:10px}
+.lbl{font:500 10.5px 'Bodoni Moda',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.big{font:400 clamp(54px,9vw,84px)/1 'Italiana',serif;color:var(--terra);font-variant-numeric:tabular-nums}
+.big small{font-size:.42em;color:var(--soft)}
+.bar{height:10px;background:#efe0d5;border-radius:99px;overflow:hidden;margin:14px 0 10px}
+.bar i{display:block;height:100%;background:var(--terra);border-radius:99px;transition:width .6s}
+.mini{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px}
+.mini b{font:600 22px 'Cormorant Garamond',serif}
+.status{display:inline-block;font:500 11px 'Bodoni Moda',serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:#efe0d5;color:var(--terra-d)}
+.status.on{background:#dcebdc;color:var(--good)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:10px;border:0;background:var(--terra);color:#fff;font:500 12px 'Bodoni Moda',serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--terra-d)}
+.btn.ghost{background:transparent;color:var(--terra-d);border:1px solid var(--rule)}
+.btn.ghost:hover{background:#f4e7dd}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid #e9c3b7}
+.btn[disabled]{opacity:.5;cursor:default}
+.stack>*+*{margin-top:10px}
+.stack .btn{width:100%}
+.stack .linkbox .btn{width:auto;flex:none}
+.linkbox{display:flex;gap:8px;margin-top:6px}
+.linkbox input{flex:1;font:500 15px 'Cormorant Garamond',serif;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.names{list-style:none;padding:0;max-height:440px;overflow:auto;border-top:1px solid var(--rule)}
+.names li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--rule);font-weight:600}
+.names li span{overflow-wrap:anywhere}
+.names button{background:none;border:0;color:var(--soft);font:500 14px 'Cormorant Garamond',serif;text-decoration:underline;cursor:pointer;white-space:nowrap;padding:6px}
+.names button:hover{color:var(--bad)}
+.names .tag{font:500 10px 'Bodoni Moda',serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.names:empty::after{content:'Personne pour l\'instant.';display:block;padding:12px 2px;color:var(--soft);font-style:italic;font-weight:500}
+textarea,input[type=password]{width:100%;font:500 16px 'Cormorant Garamond',serif;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.file{display:block;border:1px dashed var(--terra);border-radius:10px;padding:16px;text-align:center;cursor:pointer;color:var(--terra-d);font-weight:600}
+.file input{display:none}
+.help{font-size:15px;color:var(--soft);margin-top:6px}
+.msg{font-size:16px;margin-top:8px;min-height:1.2em}
+.msg.ok{color:var(--good)}.msg.err{color:var(--bad)}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--terra-d);font-weight:600}
+.tbl{overflow-x:auto;margin-top:8px;max-height:360px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+th{font:500 10.5px 'Bodoni Moda',serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);position:sticky;top:0;background:var(--paper)}
+.danger-zone{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.login{max-width:420px;margin:12vh auto 0}
+.login .btn{width:100%;margin-top:12px}
+.note{font-size:15.5px;color:var(--soft)}
+@media(max-width:760px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+{
+const SB = 'https://hqlnloauzxqakajojyvm.supabase.co';
+const KEY = 'sb_publishable_3Gep6kfAfMS0wywqFrAXeA_JyKG17F9';
+const app = document.getElementById('app');
+const DIA = new RegExp('[' + String.fromCharCode(768) + '-' + String.fromCharCode(879) + ']', 'g');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ss = { get(k){ try { return sessionStorage.getItem(k); } catch(e) { return null; } }, set(k, v){ try { sessionStorage.setItem(k, v); } catch(e) {} }, del(k){ try { sessionStorage.removeItem(k); } catch(e) {} } };
+let PW = ss.get('ss_admin'), S = null, words = null, timer = null;
+
+async function rpc(fn, args){
+  const r = await fetch(SB + '/rest/v1/rpc/' + fn, {method:'POST', headers:{'apikey':KEY, 'Content-Type':'application/json'}, body:JSON.stringify(args || {})});
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch(e) {}
+  if (!r.ok) { const e = new Error((j && j.message) || 'network'); e.code = (j && j.message) || 'network'; throw e; }
+  return j;
+}
+const ERR = {
+  bad_password: 'Mot de passe incorrect.',
+  already_launched: 'Le jeu est déjà lancé.',
+  not_launched: "Le jeu n'est pas encore lancé.",
+  no_participants: "Ajoute d'abord la liste des participants.",
+  not_enough_words: "Il n'y a pas assez de mots pour tout le monde. Ajoute des mots avant de lancer.",
+  network: 'Pas de connexion. Réessaie.'
+};
+const errMsg = e => ERR[e && e.code] || ('Erreur : ' + (e && e.code));
+const fmt = iso => new Date(iso).toLocaleString('fr-FR', {weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'});
+const plural = (n, a, b) => n + ' ' + (n > 1 ? b : a);
+
+/* ----- Connexion ----- */
+function renderLogin(err){
+  app.innerHTML = `<div class="login card"><h2>Espace orga</h2><p class="note">Entre le mot de passe admin du Secret Santa.</p>
+    <input type="password" id="pw" autocomplete="current-password" style="margin-top:12px"><button class="btn" id="go">Entrer</button>
+    <p class="msg err" id="msg">${err ? esc(err) : ''}</p></div>`;
+  const go = async () => { PW = document.getElementById('pw').value; try { S = await rpc('admin_stats', {p_pw: PW}); ss.set('ss_admin', PW); render(); poll(); } catch(e) { PW = null; renderLogin(errMsg(e)); } };
+  document.getElementById('go').onclick = go;
+  document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  document.getElementById('pw').focus();
+}
+
+/* ----- Tableau de bord ----- */
+function render(){
+  const s = S, pct = s.total ? Math.round(100 * s.registered / s.total) : 0;
+  const missing = s.participants.filter(p => !p.registered), done = s.participants.filter(p => p.registered);
+  const noSanta = s.participants.filter(p => p.registered && !p.has_santa).length;
+  const launched = !!s.launched_at, url = location.origin + '/';
+  app.innerHTML = `
+  <header><h1>Secret Santa</h1><span>Espace orga</span></header>
+  <section class="top">
+    <div class="card">
+      <p class="lbl">Inscriptions</p>
+      <p class="big">${s.registered}<small> / ${s.total}</small></p>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="mini">
+        <span><b>${missing.length}</b> pas encore inscrits</span>
+        <span><b>${s.words}</b> mots disponibles</span>
+        ${launched ? `<span><b>${s.found}</b> mots trouvés</span>` : ''}
+      </div>
+      ${launched && noSanta ? `<p class="note" style="margin-top:10px">${plural(noSanta, 'inscrit attend', 'inscrits attendent')} que son Santa s'inscrive pour avoir ses indices.</p>` : ''}
+    </div>
+    <div class="card stack">
+      <p><span class="status ${launched ? 'on' : ''}">${launched ? (s.finale ? 'Finale ouverte' : 'Jeu lancé') : 'Inscriptions en cours'}</span></p>
+      ${launched ? `<p class="note">Lancé ${esc(fmt(s.launched_at))}. Les retardataires peuvent encore s'inscrire : leur carte se crée tout de suite.</p>
+          <button class="btn ${s.finale ? 'ghost' : ''}" id="fin">${s.finale ? 'Fermer la finale' : 'Ouvrir la finale'}</button>
+          <p class="note">La finale ajoute un bouton « Révéler mon Santa » sur les cartes de ceux qui n'ont pas trouvé.</p>`
+        : `<button class="btn" id="launch" ${s.total ? '' : 'disabled'}>Lancer le jeu</button>
+          <p class="note">Les cartes se créent pour tout le monde. Ceux qui ne sont pas encore inscrits pourront le faire après.</p>`}
+      <div><p class="lbl">Lien à envoyer</p><div class="linkbox"><input id="url" value="${esc(url)}" readonly><button class="btn ghost" id="copy">Copier</button></div></div>
+      <p class="msg" id="amsg" role="status"></p>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div class="card"><h2>Pas encore inscrits <span class="note">(${missing.length})</span></h2>
+      <ul class="names" id="missing">${missing.map(p => `<li><span>${esc(p.name)}</span><button data-del="${p.id}" data-n="${esc(p.name)}">Retirer</button></li>`).join('')}</ul></div>
+    <div class="card"><h2>Inscrits <span class="note">(${done.length})</span></h2>
+      <ul class="names" id="done">${done.map(p => `<li><span>${esc(p.name)}</span><button data-reset="${p.id}" data-n="${esc(p.name)}">Réinitialiser</button></li>`).join('')}</ul>
+      <p class="help">« Réinitialiser » efface le choix de la personne pour qu'elle recommence, par exemple si elle s'est trompée de nom.</p></div>
+  </section>
+
+  <section class="cols">
+    <div class="card"><h2>Participants</h2>
+      <label class="file">Importer le fichier Excel des noms<input type="file" id="fnames" accept=".xlsx,.xls,.csv"></label>
+      <p class="help">Une colonne « Nom » suffit. Si tu as « Prénom » et « Nom » séparés, je les assemble. Les noms déjà présents ne sont pas dupliqués.</p>
+      <details><summary>Ou colle les noms, un par ligne</summary><textarea id="tnames" placeholder="Awa Diop&#10;Moussa Fall"></textarea><button class="btn ghost" id="addnames" style="margin-top:8px">Ajouter ces noms</button></details>
+      <p class="msg" id="nmsg"></p></div>
+    <div class="card"><h2>Les mots</h2>
+      <p class="note">${s.words} mots chargés. La liste de départ (wolof et pulaar) est à faire relire par des locuteurs natifs.</p>
+      <label class="file" style="margin-top:10px">Importer un fichier Excel de mots<input type="file" id="fwords" accept=".xlsx,.xls,.csv"></label>
+      <p class="help">Trois colonnes : Mot, Langue, Sens. Exemple : Ndox · wolof · eau.</p>
+      <label class="help" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="replace" ${launched ? 'disabled' : ''}> Remplacer toute la liste actuelle${launched ? ' (impossible après le lancement)' : ''}</label>
+      <details id="wd"><summary>Voir la liste des mots</summary><div class="tbl" id="wtable"><p class="note">Chargement…</p></div></details>
+      <p class="msg" id="wmsg"></p></div>
+  </section>
+
+  <section class="card"><h2>Zone sensible</h2>
+    <div class="danger-zone">
+      ${launched ? '<button class="btn danger" id="unlaunch">Annuler le lancement</button>' : ''}
+      <button class="btn danger" id="resetall">Tout réinitialiser</button>
+      <button class="btn ghost" id="logout">Se déconnecter</button>
+    </div>
+    <p class="help">« Annuler le lancement » efface les cartes mais garde les inscriptions. « Tout réinitialiser » efface aussi les inscriptions. La liste des noms et des mots reste.</p>
+  </section>`;
+  wire();
+}
+
+function setMsg(id, text, ok){ const m = document.getElementById(id); if (m) { m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err'); } }
+async function act(fn, args, msgId, okText){
+  try { const r = await rpc(fn, Object.assign({p_pw: PW}, args || {})); if (r && r.participants) S = r; else S = await rpc('admin_stats', {p_pw: PW}); render(); if (okText) setMsg(msgId, okText, true); return r; }
+  catch(e) { if (e.code === 'bad_password') { ss.del('ss_admin'); return renderLogin(errMsg(e)); } setMsg(msgId, errMsg(e), false); }
+}
+
+function wire(){
+  const $ = id => document.getElementById(id);
+  if ($('launch')) $('launch').onclick = () => {
+    if (!confirm(`Lancer le jeu maintenant ?\n\n${S.registered} personnes sur ${S.total} sont inscrites. Les cartes vont apparaître sur leurs téléphones.`)) return;
+    act('admin_launch', {}, 'amsg', 'Le jeu est lancé.');
+  };
+  if ($('fin')) $('fin').onclick = () => act('admin_set_finale', {p_on: !S.finale}, 'amsg', S.finale ? 'Finale fermée.' : 'Finale ouverte.');
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('url').value); setMsg('amsg', 'Lien copié.', true); } catch(e) { $('url').select(); setMsg('amsg', 'Sélectionne le lien et copie-le.', false); } };
+  $('missing').onclick = e => { const b = e.target.closest('[data-del]'); if (!b) return;
+    if (confirm(`Retirer ${b.dataset.n} de la liste ?`)) act('admin_delete_participant', {p_id: +b.dataset.del}, 'nmsg', b.dataset.n + ' a été retiré(e).'); };
+  $('done').onclick = e => { const b = e.target.closest('[data-reset]'); if (!b) return;
+    if (confirm(`Réinitialiser l'inscription de ${b.dataset.n} ?\nSon choix sera effacé et la personne devra se réinscrire.`)) act('admin_reset_registration', {p_id: +b.dataset.reset}, 'amsg', 'Inscription de ' + b.dataset.n + ' réinitialisée.'); };
+  $('fnames').onchange = async e => { const f = e.target.files[0]; if (!f) return;
+    try { const names = namesFromRows(await readRows(f)); if (!names.length) return setMsg('nmsg', 'Aucun nom trouvé dans ce fichier.', false);
+      const r = await rpc('admin_import_names', {p_pw: PW, p_names: names}); S = await rpc('admin_stats', {p_pw: PW}); render();
+      setMsg('nmsg', `${names.length} noms lus, ${r.added} ajoutés. Total : ${r.total}.`, true); }
+    catch(err) { setMsg('nmsg', err.code ? errMsg(err) : 'Fichier illisible. Enregistre-le en .xlsx ou .csv.', false); } };
+  $('addnames').onclick = async () => { const names = $('tnames').value.split(/\n/).map(x => x.trim()).filter(Boolean); if (!names.length) return;
+    try { const r = await rpc('admin_import_names', {p_pw: PW, p_names: names}); S = await rpc('admin_stats', {p_pw: PW}); render(); setMsg('nmsg', `${r.added} noms ajoutés. Total : ${r.total}.`, true); }
+    catch(err) { setMsg('nmsg', errMsg(err), false); } };
+  $('fwords').onchange = async e => { const f = e.target.files[0]; if (!f) return; const rep = $('replace').checked;
+    try { const items = wordsFromRows(await readRows(f)); if (!items.length) return setMsg('wmsg', 'Aucun mot trouvé. Vérifie les colonnes Mot, Langue, Sens.', false);
+      if (rep && !confirm(`Remplacer toute la liste par ces ${items.length} mots ?`)) return;
+      const r = await rpc('admin_import_words', {p_pw: PW, p_items: items, p_replace: rep}); words = null; S = await rpc('admin_stats', {p_pw: PW}); render();
+      setMsg('wmsg', `${items.length} mots lus. La liste contient maintenant ${r.total} mots.`, true); }
+    catch(err) { setMsg('wmsg', err.code ? errMsg(err) : 'Fichier illisible. Enregistre-le en .xlsx ou .csv.', false); } };
+  $('wd').ontoggle = async () => { if (!$('wd').open) return;
+    try { if (!words) words = await rpc('admin_words', {p_pw: PW});
+      $('wtable').innerHTML = `<table><thead><tr><th>Mot</th><th>Langue</th><th>Sens</th></tr></thead><tbody>${words.map(w => `<tr><td>${esc(w.word)}</td><td>${esc(w.lang)}</td><td>${esc(w.meaning)}</td></tr>`).join('')}</tbody></table>`; }
+    catch(err) { $('wtable').innerHTML = `<p class="msg err">${esc(errMsg(err))}</p>`; } };
+  if ($('unlaunch')) $('unlaunch').onclick = () => { if (confirm('Annuler le lancement ?\nLes cartes, numéros et indices seront effacés. Les inscriptions restent.')) act('admin_unlaunch', {}, 'amsg', 'Lancement annulé.'); };
+  $('resetall').onclick = () => { if (confirm('Tout réinitialiser ?\nToutes les inscriptions et les cartes seront effacées.') && confirm('Vraiment ? Cette action ne peut pas être annulée.')) act('admin_reset_all', {}, 'amsg', 'Tout a été réinitialisé.'); };
+  $('logout').onclick = () => { ss.del('ss_admin'); PW = null; clearInterval(timer); renderLogin(); };
+}
+
+/* ----- Lecture Excel / CSV ----- */
+let xlsxReady = null;
+function loadXLSX(){
+  if (window.XLSX) return Promise.resolve();
+  return xlsxReady || (xlsxReady = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }));
+}
+async function readRows(file){
+  await loadXLSX();
+  const wb = XLSX.read(await file.arrayBuffer(), {type: 'array'});
+  const ws = wb.Sheets[wb.SheetNames[0]];
+  return XLSX.utils.sheet_to_json(ws, {header: 1, defval: '', blankrows: false}).map(r => r.map(v => String(v == null ? '' : v).trim()));
+}
+const low = s => String(s).normalize('NFD').replace(DIA, '').toLowerCase().trim();
+function namesFromRows(rows){
+  if (!rows.length) return [];
+  const h = rows[0].map(low);
+  const iFull = h.findIndex(x => /^(nom complet|nom et prenom|prenom et nom|nom prenom|prenom nom|participants?|name|full name)$/.test(x));
+  const iPre = h.findIndex(x => /^(prenom|first ?name)s?$/.test(x));
+  const iNom = h.findIndex(x => /^(nom|last ?name|nom de famille)s?$/.test(x));
+  let start = 1, f;
+  if (iFull >= 0) f = r => r[iFull];
+  else if (iPre >= 0 && iNom >= 0) f = r => [r[iPre], r[iNom]].filter(Boolean).join(' ');
+  else if (iNom >= 0) f = r => r[iNom];
+  else if (iPre >= 0) f = r => r[iPre];
+  else { start = 0; f = r => r.find(Boolean) || ''; }
+  return [...new Set(rows.slice(start).map(f).map(x => String(x || '').replace(/\s+/g, ' ').trim()).filter(Boolean))];
+}
+function wordsFromRows(rows){
+  if (!rows.length) return [];
+  const h = rows[0].map(low);
+  let iW = h.findIndex(x => /^(mot|mots|word)$/.test(x)), iL = h.findIndex(x => /^(langue|langues|language|lang)$/.test(x)), iM = h.findIndex(x => /^(sens|signification|traduction|meaning|definition)$/.test(x));
+  let start = 1;
+  if (iW < 0 || iL < 0 || iM < 0) { iW = 0; iL = 1; iM = 2; start = /^(mot|word)/.test(h[0] || '') ? 1 : 0; }
+  return rows.slice(start).map(r => ({word: r[iW], lang: r[iL], meaning: r[iM]})).filter(x => x.word && x.lang && x.meaning);
+}
+
+function poll(){ clearInterval(timer); timer = setInterval(async () => {
+  if (document.hidden || !PW) return;
+  const busy = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName) || document.querySelector('details[open]');
+  if (busy) return;
+  try { S = await rpc('admin_stats', {p_pw: PW}); render(); } catch(e) {}
+}, 10000); }
+
+if (PW) rpc('admin_stats', {p_pw: PW}).then(r => { S = r; render(); poll(); }).catch(() => { ss.del('ss_admin'); renderLogin(); });
+else renderLogin();
+}
+</script>
+</body>
+</html>
