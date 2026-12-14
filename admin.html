@@ -12,14 +12,15 @@
 :root{--bg:#F6EDE5;--paper:#FFFDFB;--terra:#B5714B;--terra-d:#94532f;--ink:#2E2622;--soft:#7A6A60;--rule:#E6D3C5;--good:#2f6b3a;--bad:#a3361b;color-scheme:light}
 *{box-sizing:border-box;margin:0;min-width:0}
 body{background:var(--bg);color:var(--ink);font:500 17px/1.5 'Cormorant Garamond',Georgia,serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:28px max(16px,4vw) 60px}
+.wrap{max-width:1120px;margin:0 auto;padding:28px max(16px,4vw) 60px}
 header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;padding-bottom:18px;border-bottom:1px solid var(--rule);margin-bottom:24px}
 header h1{font:400 40px/1 'Italiana',serif;color:var(--terra-d)}
 header span{font:500 11px 'Bodoni Moda',serif;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
 .card{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:20px}
-h2{font:400 26px/1.15 'Italiana',serif;color:var(--terra-d);margin-bottom:10px}
+section+section{margin-top:16px}
+h2{font:400 28px/1.15 'Italiana',serif;color:var(--terra-d);margin-bottom:6px}
 .lbl{font:500 10.5px 'Bodoni Moda',serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
-.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
 .big{font:400 clamp(54px,9vw,84px)/1 'Italiana',serif;color:var(--terra);font-variant-numeric:tabular-nums}
 .big small{font-size:.42em;color:var(--soft)}
 .bar{height:10px;background:#efe0d5;border-radius:99px;overflow:hidden;margin:14px 0 10px}
@@ -28,43 +29,56 @@ h2{font:400 26px/1.15 'Italiana',serif;color:var(--terra-d);margin-bottom:10px}
 .mini b{font:600 22px 'Cormorant Garamond',serif}
 .status{display:inline-block;font:500 11px 'Bodoni Moda',serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:#efe0d5;color:var(--terra-d)}
 .status.on{background:#dcebdc;color:var(--good)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:10px;border:0;background:var(--terra);color:#fff;font:500 12px 'Bodoni Moda',serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:10px;border:0;background:var(--terra);color:#fff;font:500 12px 'Bodoni Moda',serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:44px}
 .btn:hover{background:var(--terra-d)}
 .btn.ghost{background:transparent;color:var(--terra-d);border:1px solid var(--rule)}
 .btn.ghost:hover{background:#f4e7dd}
 .btn.danger{background:transparent;color:var(--bad);border:1px solid #e9c3b7}
 .btn[disabled]{opacity:.5;cursor:default}
 .stack>*+*{margin-top:10px}
-.stack .btn{width:100%}
-.stack .linkbox .btn{width:auto;flex:none}
+.stack>.btn{width:100%}
 .linkbox{display:flex;gap:8px;margin-top:6px}
 .linkbox input{flex:1;font:500 15px 'Cormorant Garamond',serif;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
-.names{list-style:none;padding:0;max-height:440px;overflow:auto;border-top:1px solid var(--rule)}
-.names li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--rule);font-weight:600}
-.names li span{overflow-wrap:anywhere}
-.names button{background:none;border:0;color:var(--soft);font:500 14px 'Cormorant Garamond',serif;text-decoration:underline;cursor:pointer;white-space:nowrap;padding:6px}
-.names button:hover{color:var(--bad)}
-.names .tag{font:500 10px 'Bodoni Moda',serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
-.names:empty::after{content:'Personne pour l\'instant.';display:block;padding:12px 2px;color:var(--soft);font-style:italic;font-weight:500}
-textarea,input[type=password]{width:100%;font:500 16px 'Cormorant Garamond',serif;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
-textarea{min-height:120px;resize:vertical}
-.file{display:block;border:1px dashed var(--terra);border-radius:10px;padding:16px;text-align:center;cursor:pointer;color:var(--terra-d);font-weight:600}
-.file input{display:none}
+.linkbox .btn{flex:none}
+.note{font-size:15.5px;color:var(--soft)}
 .help{font-size:15px;color:var(--soft);margin-top:6px}
 .msg{font-size:16px;margin-top:8px;min-height:1.2em}
 .msg.ok{color:var(--good)}.msg.err{color:var(--bad)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{border:1px solid var(--rule);background:#fff;border-radius:99px;padding:7px 13px;font:600 15px 'Cormorant Garamond',serif;cursor:pointer;color:var(--ink);min-height:38px}
+.chip.on{background:var(--terra);color:#fff;border-color:var(--terra)}
+.find{flex:1;min-width:180px;font:500 16px 'Cormorant Garamond',serif;padding:9px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+.tbl{overflow:auto;max-height:520px;border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{font:500 10.5px 'Bodoni Moda',serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);position:sticky;top:0;background:var(--paper);z-index:1}
+tr:last-child td{border-bottom:0}
+td.name{font-weight:600;overflow-wrap:anywhere}
+.yes{color:var(--good);font-weight:700}.no{color:#b3a59b}
+.acts{white-space:nowrap;text-align:right}
+.acts button{background:none;border:0;color:var(--terra-d);font:500 15px 'Cormorant Garamond',serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:6px}
+.acts button.warn{color:var(--bad)}
+td input{width:100%;font:500 17px 'Cormorant Garamond',serif;border:1px solid transparent;border-radius:6px;padding:5px 7px;background:transparent;color:var(--ink)}
+td input:hover{border-color:var(--rule)}
+td input:focus{border-color:var(--terra);background:#fff;outline:none}
+tr.new td{background:#fbf3ec}
+.edit{display:flex;gap:8px;align-items:center}
+.edit input{flex:1;font:600 17px 'Cormorant Garamond',serif;padding:8px 10px;border:1px solid var(--terra);border-radius:8px}
+.file{display:inline-flex;align-items:center;border:1px dashed var(--terra);border-radius:10px;padding:10px 14px;cursor:pointer;color:var(--terra-d);font-weight:600;min-height:44px}
+.file input{display:none}
 details{margin-top:12px}
 summary{cursor:pointer;color:var(--terra-d);font-weight:600}
-.tbl{overflow-x:auto;margin-top:8px;max-height:360px}
-table{border-collapse:collapse;width:100%;font-size:16px}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
-th{font:500 10.5px 'Bodoni Moda',serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);position:sticky;top:0;background:var(--paper)}
+textarea,input[type=password]{width:100%;font:500 16px 'Cormorant Garamond',serif;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical;margin-top:8px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px}
+.tips p{font-size:15.5px;color:var(--soft);border-left:2px solid var(--rule);padding-left:10px}
+.tips b{color:var(--ink)}
+.warnbox{background:#fbe9e3;color:var(--bad);border-radius:10px;padding:10px 12px;font-size:16px;margin-top:8px}
 .danger-zone{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .login{max-width:420px;margin:12vh auto 0}
 .login .btn{width:100%;margin-top:12px}
-.note{font-size:15.5px;color:var(--soft)}
-@media(max-width:760px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:780px){.top{grid-template-columns:minmax(0,1fr)}.acts{white-space:normal}}
 </style>
 </head>
 <body>
@@ -76,8 +90,11 @@ const KEY = 'sb_publishable_3Gep6kfAfMS0wywqFrAXeA_JyKG17F9';
 const app = document.getElementById('app');
 const DIA = new RegExp('[' + String.fromCharCode(768) + '-' + String.fromCharCode(879) + ']', 'g');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const low = s => String(s).normalize('NFD').replace(DIA, '').toLowerCase().trim();
 const ss = { get(k){ try { return sessionStorage.getItem(k); } catch(e) { return null; } }, set(k, v){ try { sessionStorage.setItem(k, v); } catch(e) {} }, del(k){ try { sessionStorage.removeItem(k); } catch(e) {} } };
-let PW = ss.get('ss_admin'), S = null, words = null, timer = null;
+const $ = id => document.getElementById(id);
+let PW = ss.get('ss_admin'), S = null, W = null, timer = null;
+const view = {filter: 'all', q: '', wq: '', editing: null, adding: false};
 
 async function rpc(fn, args){
   const r = await fetch(SB + '/rest/v1/rpc/' + fn, {method:'POST', headers:{'apikey':KEY, 'Content-Type':'application/json'}, body:JSON.stringify(args || {})});
@@ -91,131 +108,240 @@ const ERR = {
   not_launched: "Le jeu n'est pas encore lancé.",
   no_participants: "Ajoute d'abord la liste des participants.",
   not_enough_words: "Il n'y a pas assez de mots pour tout le monde. Ajoute des mots avant de lancer.",
+  name_taken: 'Ce nom existe déjà dans la liste.',
+  empty_name: 'Le nom ne peut pas être vide.',
+  word_exists: 'Ce mot existe déjà dans la liste.',
+  word_incomplete: 'Remplis le mot, la langue et le sens.',
+  word_in_use: 'Ce mot est sur la carte de quelqu\'un : annule le lancement pour pouvoir le supprimer.',
+  unknown_word: "Ce mot n'existe plus. Recharge la page.",
   network: 'Pas de connexion. Réessaie.'
 };
 const errMsg = e => ERR[e && e.code] || ('Erreur : ' + (e && e.code));
 const fmt = iso => new Date(iso).toLocaleString('fr-FR', {weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit'});
-const plural = (n, a, b) => n + ' ' + (n > 1 ? b : a);
+function setMsg(id, text, ok){ const m = $(id); if (m) { m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err'); } }
+const guard = e => { if (e.code === 'bad_password') { ss.del('ss_admin'); PW = null; renderLogin(errMsg(e)); return true; } return false; };
 
 /* ----- Connexion ----- */
 function renderLogin(err){
+  clearInterval(timer);
   app.innerHTML = `<div class="login card"><h2>Espace orga</h2><p class="note">Entre le mot de passe admin du Secret Santa.</p>
     <input type="password" id="pw" autocomplete="current-password" style="margin-top:12px"><button class="btn" id="go">Entrer</button>
     <p class="msg err" id="msg">${err ? esc(err) : ''}</p></div>`;
-  const go = async () => { PW = document.getElementById('pw').value; try { S = await rpc('admin_stats', {p_pw: PW}); ss.set('ss_admin', PW); render(); poll(); } catch(e) { PW = null; renderLogin(errMsg(e)); } };
-  document.getElementById('go').onclick = go;
-  document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-  document.getElementById('pw').focus();
+  const go = async () => { PW = $('pw').value; try { S = await rpc('admin_stats', {p_pw: PW}); ss.set('ss_admin', PW); start(); } catch(e) { PW = null; renderLogin(errMsg(e)); } };
+  $('go').onclick = go;
+  $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  $('pw').focus();
 }
 
-/* ----- Tableau de bord ----- */
-function render(){
-  const s = S, pct = s.total ? Math.round(100 * s.registered / s.total) : 0;
-  const missing = s.participants.filter(p => !p.registered), done = s.participants.filter(p => p.registered);
-  const noSanta = s.participants.filter(p => p.registered && !p.has_santa).length;
-  const launched = !!s.launched_at, url = location.origin + '/';
+/* ----- Squelette ----- */
+async function start(){
   app.innerHTML = `
   <header><h1>Secret Santa</h1><span>Espace orga</span></header>
-  <section class="top">
+  <section class="top" id="top"></section>
+  <section class="card" id="people">
+    <div class="head"><h2>Participants</h2><span class="note" id="pcount"></span></div>
+    <div class="toolbar" id="chips"></div>
+    <div class="tbl"><table><thead><tr><th>Nom</th><th>Inscrit</th><th>Choisi par son Santa</th><th></th></tr></thead><tbody id="pbody"></tbody></table></div>
+    <p class="msg" id="pmsg"></p>
+    <div class="tips">
+      <p><b>Inscrit sous le mauvais nom ?</b> Clique « Réinitialiser » à côté du nom qu'il a pris. Sur son téléphone, il revient à l'écran d'inscription.</p>
+      <p><b>Mauvaise personne choisie ?</b> Le vrai Santa verra « déjà choisie ». Clique « Libérer » à côté de cette personne : celui qui l'avait prise par erreur refait son choix.</p>
+      <p><b>Faute dans un nom ?</b> « Corriger le nom » le change partout, même pour ceux déjà inscrits.</p>
+    </div>
+    <details><summary>Ajouter des participants</summary>
+      <div class="toolbar" style="margin-top:10px"><label class="file">Importer un fichier Excel<input type="file" id="fnames" accept=".xlsx,.xls,.csv"></label></div>
+      <p class="help">Une colonne « Nom » ou « Participant » suffit. Les noms déjà présents ne sont pas dupliqués.</p>
+      <textarea id="tnames" placeholder="Ou colle des noms, un par ligne"></textarea>
+      <button class="btn ghost" id="addnames" style="margin-top:8px">Ajouter ces noms</button>
+    </details>
+  </section>
+  <section class="card" id="wordsec">
+    <div class="head"><h2>Les mots</h2><span class="note" id="wcount"></span></div>
+    <div class="toolbar">
+      <input class="find" id="wq" type="search" placeholder="Chercher un mot, une langue, un sens" value="${esc(view.wq)}">
+      <button class="btn" id="wadd">Ajouter un mot</button>
+      <label class="file">Importer Excel<input type="file" id="fwords" accept=".xlsx,.xls,.csv"></label>
+      <button class="btn ghost" id="wexport">Télécharger en Excel</button>
+    </div>
+    <label class="help" style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="replace"> À l'import, remplacer toute la liste (avant le lancement uniquement)</label>
+    <div class="tbl"><table><thead><tr><th>Mot</th><th>Langue</th><th>Sens</th><th></th></tr></thead><tbody id="wbody"><tr><td colspan="4" class="note">Chargement…</td></tr></tbody></table></div>
+    <datalist id="langs"></datalist>
+    <p class="msg" id="wmsg"></p>
+    <p class="help">Clique dans une case pour corriger : c'est enregistré dès que tu sors de la case. Le fichier Excel a trois colonnes : Mot, Langue, Sens.</p>
+  </section>
+  <section class="card"><h2>Zone sensible</h2>
+    <div class="danger-zone">
+      <button class="btn danger" id="resetall">Tout réinitialiser</button>
+      <button class="btn ghost" id="logout">Se déconnecter</button>
+    </div>
+    <p class="help">« Tout réinitialiser » annule le lancement et efface toutes les inscriptions. La liste des noms et des mots reste.</p>
+    <p class="msg" id="dmsg"></p>
+  </section>`;
+  wireStatic();
+  renderTop(); renderPeople();
+  await loadWords();
+  clearInterval(timer);
+  timer = setInterval(poll, 10000);
+}
+
+/* ----- Haut de page ----- */
+function renderTop(){
+  const s = S, pct = s.total ? Math.round(100 * s.registered / s.total) : 0, launched = !!s.launched_at;
+  const missing = s.participants.filter(p => !p.registered).length;
+  const noSanta = s.participants.filter(p => p.registered && !p.has_santa).length;
+  $('top').innerHTML = `
     <div class="card">
       <p class="lbl">Inscriptions</p>
       <p class="big">${s.registered}<small> / ${s.total}</small></p>
       <div class="bar"><i style="width:${pct}%"></i></div>
       <div class="mini">
-        <span><b>${missing.length}</b> pas encore inscrits</span>
-        <span><b>${s.words}</b> mots disponibles</span>
+        <span><b>${missing}</b> pas encore inscrits</span>
+        <span><b>${s.words}</b> mots</span>
         ${launched ? `<span><b>${s.found}</b> mots trouvés</span>` : ''}
       </div>
-      ${launched && noSanta ? `<p class="note" style="margin-top:10px">${plural(noSanta, 'inscrit attend', 'inscrits attendent')} que son Santa s'inscrive pour avoir ses indices.</p>` : ''}
+      ${launched && noSanta ? `<p class="note" style="margin-top:10px">${noSanta} inscrit${noSanta > 1 ? 's attendent' : ' attend'} que son Santa s'inscrive pour avoir ses indices.</p>` : ''}
+      ${s.words < s.total ? `<p class="warnbox">Il manque ${s.total - s.words} mot${s.total - s.words > 1 ? 's' : ''} pour lancer le jeu.</p>` : ''}
     </div>
     <div class="card stack">
       <p><span class="status ${launched ? 'on' : ''}">${launched ? (s.finale ? 'Finale ouverte' : 'Jeu lancé') : 'Inscriptions en cours'}</span></p>
       ${launched ? `<p class="note">Lancé ${esc(fmt(s.launched_at))}. Les retardataires peuvent encore s'inscrire : leur carte se crée tout de suite.</p>
           <button class="btn ${s.finale ? 'ghost' : ''}" id="fin">${s.finale ? 'Fermer la finale' : 'Ouvrir la finale'}</button>
-          <p class="note">La finale ajoute un bouton « Révéler mon Santa » sur les cartes de ceux qui n'ont pas trouvé.</p>`
-        : `<button class="btn" id="launch" ${s.total ? '' : 'disabled'}>Lancer le jeu</button>
-          <p class="note">Les cartes se créent pour tout le monde. Ceux qui ne sont pas encore inscrits pourront le faire après.</p>`}
-      <div><p class="lbl">Lien à envoyer</p><div class="linkbox"><input id="url" value="${esc(url)}" readonly><button class="btn ghost" id="copy">Copier</button></div></div>
+          <button class="btn danger" id="unlaunch">Annuler le lancement</button>
+          <p class="note">Annuler efface les cartes, numéros et indices, mais garde les inscriptions. Pratique après un test.</p>`
+        : `<button class="btn" id="launch" ${s.total && s.words >= s.total ? '' : 'disabled'}>Lancer le jeu</button>
+          <p class="note">Les cartes apparaissent sur les téléphones. Tu pourras annuler le lancement à tout moment.</p>`}
+      <div><p class="lbl">Lien à envoyer</p><div class="linkbox"><input id="url" value="${esc(location.origin + '/')}" readonly><button class="btn ghost" id="copy">Copier</button></div></div>
       <p class="msg" id="amsg" role="status"></p>
-    </div>
-  </section>
-
-  <section class="cols">
-    <div class="card"><h2>Pas encore inscrits <span class="note">(${missing.length})</span></h2>
-      <ul class="names" id="missing">${missing.map(p => `<li><span>${esc(p.name)}</span><button data-del="${p.id}" data-n="${esc(p.name)}">Retirer</button></li>`).join('')}</ul></div>
-    <div class="card"><h2>Inscrits <span class="note">(${done.length})</span></h2>
-      <ul class="names" id="done">${done.map(p => `<li><span>${esc(p.name)}</span><button data-reset="${p.id}" data-n="${esc(p.name)}">Réinitialiser</button></li>`).join('')}</ul>
-      <p class="help">« Réinitialiser » efface le choix de la personne pour qu'elle recommence, par exemple si elle s'est trompée de nom.</p></div>
-  </section>
-
-  <section class="cols">
-    <div class="card"><h2>Participants</h2>
-      <label class="file">Importer le fichier Excel des noms<input type="file" id="fnames" accept=".xlsx,.xls,.csv"></label>
-      <p class="help">Une colonne « Nom » suffit. Si tu as « Prénom » et « Nom » séparés, je les assemble. Les noms déjà présents ne sont pas dupliqués.</p>
-      <details><summary>Ou colle les noms, un par ligne</summary><textarea id="tnames" placeholder="Awa Diop&#10;Moussa Fall"></textarea><button class="btn ghost" id="addnames" style="margin-top:8px">Ajouter ces noms</button></details>
-      <p class="msg" id="nmsg"></p></div>
-    <div class="card"><h2>Les mots</h2>
-      <p class="note">${s.words} mots chargés. La liste de départ (wolof et pulaar) est à faire relire par des locuteurs natifs.</p>
-      <label class="file" style="margin-top:10px">Importer un fichier Excel de mots<input type="file" id="fwords" accept=".xlsx,.xls,.csv"></label>
-      <p class="help">Trois colonnes : Mot, Langue, Sens. Exemple : Ndox · wolof · eau.</p>
-      <label class="help" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="replace" ${launched ? 'disabled' : ''}> Remplacer toute la liste actuelle${launched ? ' (impossible après le lancement)' : ''}</label>
-      <details id="wd"><summary>Voir la liste des mots</summary><div class="tbl" id="wtable"><p class="note">Chargement…</p></div></details>
-      <p class="msg" id="wmsg"></p></div>
-  </section>
-
-  <section class="card"><h2>Zone sensible</h2>
-    <div class="danger-zone">
-      ${launched ? '<button class="btn danger" id="unlaunch">Annuler le lancement</button>' : ''}
-      <button class="btn danger" id="resetall">Tout réinitialiser</button>
-      <button class="btn ghost" id="logout">Se déconnecter</button>
-    </div>
-    <p class="help">« Annuler le lancement » efface les cartes mais garde les inscriptions. « Tout réinitialiser » efface aussi les inscriptions. La liste des noms et des mots reste.</p>
-  </section>`;
-  wire();
-}
-
-function setMsg(id, text, ok){ const m = document.getElementById(id); if (m) { m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err'); } }
-async function act(fn, args, msgId, okText){
-  try { const r = await rpc(fn, Object.assign({p_pw: PW}, args || {})); if (r && r.participants) S = r; else S = await rpc('admin_stats', {p_pw: PW}); render(); if (okText) setMsg(msgId, okText, true); return r; }
-  catch(e) { if (e.code === 'bad_password') { ss.del('ss_admin'); return renderLogin(errMsg(e)); } setMsg(msgId, errMsg(e), false); }
-}
-
-function wire(){
-  const $ = id => document.getElementById(id);
+    </div>`;
   if ($('launch')) $('launch').onclick = () => {
     if (!confirm(`Lancer le jeu maintenant ?\n\n${S.registered} personnes sur ${S.total} sont inscrites. Les cartes vont apparaître sur leurs téléphones.`)) return;
     act('admin_launch', {}, 'amsg', 'Le jeu est lancé.');
   };
   if ($('fin')) $('fin').onclick = () => act('admin_set_finale', {p_on: !S.finale}, 'amsg', S.finale ? 'Finale fermée.' : 'Finale ouverte.');
+  if ($('unlaunch')) $('unlaunch').onclick = () => { if (confirm('Annuler le lancement ?\nLes cartes, numéros et indices seront effacés. Les inscriptions restent.')) act('admin_unlaunch', {}, 'amsg', 'Lancement annulé. Les inscriptions sont conservées.'); };
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('url').value); setMsg('amsg', 'Lien copié.', true); } catch(e) { $('url').select(); setMsg('amsg', 'Sélectionne le lien et copie-le.', false); } };
-  $('missing').onclick = e => { const b = e.target.closest('[data-del]'); if (!b) return;
-    if (confirm(`Retirer ${b.dataset.n} de la liste ?`)) act('admin_delete_participant', {p_id: +b.dataset.del}, 'nmsg', b.dataset.n + ' a été retiré(e).'); };
-  $('done').onclick = e => { const b = e.target.closest('[data-reset]'); if (!b) return;
-    if (confirm(`Réinitialiser l'inscription de ${b.dataset.n} ?\nSon choix sera effacé et la personne devra se réinscrire.`)) act('admin_reset_registration', {p_id: +b.dataset.reset}, 'amsg', 'Inscription de ' + b.dataset.n + ' réinitialisée.'); };
+}
+
+/* ----- Participants ----- */
+function renderPeople(){
+  const all = S.participants, reg = all.filter(p => p.registered).length;
+  const chips = [['all', 'Tous', all.length], ['missing', 'Pas encore inscrits', all.length - reg], ['done', 'Inscrits', reg]];
+  $('chips').innerHTML = chips.map(([k, t, n]) => `<button class="chip ${view.filter === k ? 'on' : ''}" data-f="${k}">${t} (${n})</button>`).join('') +
+    `<input class="find" id="pq" type="search" placeholder="Chercher un nom" value="${esc(view.q)}">`;
+  $('pcount').textContent = all.length + ' personnes';
+  const toks = low(view.q).split(/\s+/).filter(Boolean);
+  const rows = all.filter(p => view.filter === 'all' || (view.filter === 'done') === p.registered)
+    .filter(p => !toks.length || toks.every(t => low(p.name).split(/[\s-]+/).some(w => w.startsWith(t))));
+  const yn = b => b ? '<span class="yes">Oui</span>' : '<span class="no">Non</span>';
+  $('pbody').innerHTML = rows.length ? rows.map(p => view.editing === p.id
+    ? `<tr><td colspan="4"><div class="edit"><input id="ren" value="${esc(p.name)}"><button class="btn" data-a="save" data-id="${p.id}">Enregistrer</button><button class="btn ghost" data-a="cancel">Annuler</button></div></td></tr>`
+    : `<tr><td class="name">${esc(p.name)}</td><td>${yn(p.registered)}</td><td>${yn(p.has_santa)}</td><td class="acts">
+        <button data-a="rename" data-id="${p.id}">Corriger le nom</button>
+        ${p.registered ? `<button data-a="reset" data-id="${p.id}" data-n="${esc(p.name)}">Réinitialiser</button>` : ''}
+        ${p.has_santa ? `<button data-a="release" data-id="${p.id}" data-n="${esc(p.name)}">Libérer</button>` : ''}
+        ${!p.registered && !p.has_santa ? `<button class="warn" data-a="del" data-id="${p.id}" data-n="${esc(p.name)}">Retirer</button>` : ''}
+      </td></tr>`).join('')
+    : `<tr><td colspan="4" class="note">${all.length ? 'Personne ne correspond.' : 'Aucun participant pour l\'instant.'}</td></tr>`;
+  if (view.editing && $('ren')) { $('ren').focus(); $('ren').onkeydown = e => { if (e.key === 'Enter') saveName(view.editing); if (e.key === 'Escape') { view.editing = null; renderPeople(); } }; }
+  $('pq').oninput = e => { view.q = e.target.value; const pos = e.target.selectionStart; renderPeople(); $('pq').focus(); $('pq').setSelectionRange(pos, pos); };
+}
+async function saveName(id){
+  try { S = await rpc('admin_rename_participant', {p_pw: PW, p_id: id, p_name: $('ren').value}); view.editing = null; renderTop(); renderPeople(); setMsg('pmsg', 'Nom corrigé.', true); }
+  catch(e) { if (!guard(e)) setMsg('pmsg', errMsg(e), false); }
+}
+async function act(fn, args, msgId, okText){
+  try { const r = await rpc(fn, Object.assign({p_pw: PW}, args || {})); S = (r && r.participants) ? r : await rpc('admin_stats', {p_pw: PW});
+    renderTop(); renderPeople(); if (fn === 'admin_launch' || fn === 'admin_unlaunch' || fn === 'admin_reset_all') loadWords(); if (okText) setMsg(msgId, okText, true); return r; }
+  catch(e) { if (!guard(e)) setMsg(msgId, errMsg(e), false); }
+}
+
+/* ----- Mots ----- */
+async function loadWords(){
+  try { W = await rpc('admin_words', {p_pw: PW}); renderWords(); }
+  catch(e) { if (!guard(e)) setMsg('wmsg', errMsg(e), false); }
+}
+function renderWords(){
+  const toks = low(view.wq).split(/\s+/).filter(Boolean);
+  const rows = W.filter(w => !toks.length || toks.every(t => low(w.word + ' ' + w.lang + ' ' + w.meaning).includes(t)));
+  const langs = [...new Set(W.map(w => w.lang).concat(['wolof', 'pulaar', 'sérère', 'diola', 'mandinka', 'soninké']))];
+  $('langs').innerHTML = langs.map(l => `<option value="${esc(l)}">`).join('');
+  $('wcount').textContent = `${W.length} mots pour ${S.total} participants` + (W.length >= S.total ? '' : ` : il en manque ${S.total - W.length}`);
+  const add = view.adding ? `<tr class="new" data-id="new"><td><input data-f="word" placeholder="Mot"></td><td><input data-f="lang" list="langs" placeholder="Langue"></td><td><input data-f="meaning" placeholder="Sens en français"></td><td class="acts"><button data-w="addsave">Ajouter</button><button data-w="addcancel">Annuler</button></td></tr>` : '';
+  $('wbody').innerHTML = add + (rows.length ? rows.map(w => `<tr data-id="${w.id}"><td><input data-f="word" value="${esc(w.word)}" aria-label="Mot"></td><td><input data-f="lang" list="langs" value="${esc(w.lang)}" aria-label="Langue"></td><td><input data-f="meaning" value="${esc(w.meaning)}" aria-label="Sens"></td><td class="acts">${w.used ? '<span class="no">sur une carte</span>' : `<button class="warn" data-w="del" data-id="${w.id}" data-n="${esc(w.word)}">Supprimer</button>`}</td></tr>`).join('')
+    : `<tr><td colspan="4" class="note">Aucun mot ne correspond.</td></tr>`);
+  if (view.adding) $('wbody').querySelector('tr.new input').focus();
+}
+const rowVals = tr => { const v = {}; tr.querySelectorAll('input[data-f]').forEach(i => v[i.dataset.f] = i.value); return v; };
+async function saveWord(tr){
+  const v = rowVals(tr), id = tr.dataset.id === 'new' ? null : +tr.dataset.id, w = W.find(x => x.id === id);
+  if (w && w.word === v.word.trim() && w.lang === v.lang.trim().toLowerCase() && w.meaning === v.meaning.trim()) return;
+  try { await rpc('admin_save_word', {p_pw: PW, p_id: id, p_word: v.word, p_lang: v.lang, p_meaning: v.meaning});
+    if (w) { w.word = v.word.trim(); w.lang = v.lang.trim().toLowerCase(); w.meaning = v.meaning.trim(); setMsg('wmsg', `« ${w.word} » enregistré.`, true); }
+    else { view.adding = false; await loadWords(); S = await rpc('admin_stats', {p_pw: PW}); renderTop(); setMsg('wmsg', `« ${v.word.trim()} » ajouté.`, true); }
+  } catch(e) { if (!guard(e)) setMsg('wmsg', errMsg(e), false); }
+}
+
+/* ----- Branchements ----- */
+function wireStatic(){
+  $('chips').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; view.filter = b.dataset.f; renderPeople(); };
+  $('pbody').onclick = e => {
+    const b = e.target.closest('[data-a]'); if (!b) return; const id = +b.dataset.id, n = b.dataset.n, a = b.dataset.a;
+    if (a === 'rename') { view.editing = id; renderPeople(); }
+    else if (a === 'cancel') { view.editing = null; renderPeople(); }
+    else if (a === 'save') saveName(id);
+    else if (a === 'reset' && confirm(`Réinitialiser l'inscription faite au nom de ${n} ?\nLe choix sera effacé et la personne devra se réinscrire.`)) act('admin_reset_registration', {p_id: id}, 'pmsg', `Inscription au nom de ${n} réinitialisée.`);
+    else if (a === 'release' && confirm(`Libérer ${n} ?\nLa personne qui l'avait choisi(e) comme destinataire devra refaire son choix. Tu ne sauras pas qui c'était.`)) act('admin_release_recipient', {p_id: id}, 'pmsg', `${n} est de nouveau libre : son vrai Santa peut le choisir.`);
+    else if (a === 'del' && confirm(`Retirer ${n} de la liste ?`)) act('admin_delete_participant', {p_id: id}, 'pmsg', `${n} a été retiré(e).`);
+  };
   $('fnames').onchange = async e => { const f = e.target.files[0]; if (!f) return;
-    try { const names = namesFromRows(await readRows(f)); if (!names.length) return setMsg('nmsg', 'Aucun nom trouvé dans ce fichier.', false);
-      const r = await rpc('admin_import_names', {p_pw: PW, p_names: names}); S = await rpc('admin_stats', {p_pw: PW}); render();
-      setMsg('nmsg', `${names.length} noms lus, ${r.added} ajoutés. Total : ${r.total}.`, true); }
-    catch(err) { setMsg('nmsg', err.code ? errMsg(err) : 'Fichier illisible. Enregistre-le en .xlsx ou .csv.', false); } };
+    try { const names = namesFromRows(await readRows(f)); if (!names.length) return setMsg('pmsg', 'Aucun nom trouvé dans ce fichier.', false);
+      const r = await rpc('admin_import_names', {p_pw: PW, p_names: names}); S = await rpc('admin_stats', {p_pw: PW}); renderTop(); renderPeople();
+      setMsg('pmsg', `${names.length} noms lus, ${r.added} ajoutés. Total : ${r.total}.`, true); }
+    catch(err) { if (!guard(err)) setMsg('pmsg', err.code ? errMsg(err) : 'Fichier illisible. Enregistre-le en .xlsx ou .csv.', false); }
+    e.target.value = ''; };
   $('addnames').onclick = async () => { const names = $('tnames').value.split(/\n/).map(x => x.trim()).filter(Boolean); if (!names.length) return;
-    try { const r = await rpc('admin_import_names', {p_pw: PW, p_names: names}); S = await rpc('admin_stats', {p_pw: PW}); render(); setMsg('nmsg', `${r.added} noms ajoutés. Total : ${r.total}.`, true); }
-    catch(err) { setMsg('nmsg', errMsg(err), false); } };
+    try { const r = await rpc('admin_import_names', {p_pw: PW, p_names: names}); S = await rpc('admin_stats', {p_pw: PW}); renderTop(); renderPeople(); $('tnames').value = ''; setMsg('pmsg', `${r.added} noms ajoutés. Total : ${r.total}.`, true); }
+    catch(err) { if (!guard(err)) setMsg('pmsg', errMsg(err), false); } };
+  $('wq').oninput = e => { view.wq = e.target.value; renderWords(); };
+  $('wadd').onclick = () => { view.adding = true; view.wq = ''; $('wq').value = ''; renderWords(); };
+  $('wbody').addEventListener('focusout', e => { const tr = e.target.closest('tr'); if (!tr || tr.dataset.id === 'new') return;
+    setTimeout(() => { if (!tr.contains(document.activeElement)) saveWord(tr); }, 0); });
+  $('wbody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { const tr = e.target.closest('tr'); if (tr.dataset.id === 'new') saveWord(tr); else e.target.blur(); } });
+  $('wbody').onclick = async e => {
+    const b = e.target.closest('[data-w]'); if (!b) return;
+    if (b.dataset.w === 'addsave') saveWord(b.closest('tr'));
+    else if (b.dataset.w === 'addcancel') { view.adding = false; renderWords(); }
+    else if (b.dataset.w === 'del' && confirm(`Supprimer le mot « ${b.dataset.n} » ?`)) {
+      try { await rpc('admin_delete_word', {p_pw: PW, p_id: +b.dataset.id}); W = W.filter(w => w.id !== +b.dataset.id); S = await rpc('admin_stats', {p_pw: PW}); renderTop(); renderWords(); setMsg('wmsg', `« ${b.dataset.n} » supprimé.`, true); }
+      catch(err) { if (!guard(err)) setMsg('wmsg', errMsg(err), false); }
+    }
+  };
   $('fwords').onchange = async e => { const f = e.target.files[0]; if (!f) return; const rep = $('replace').checked;
     try { const items = wordsFromRows(await readRows(f)); if (!items.length) return setMsg('wmsg', 'Aucun mot trouvé. Vérifie les colonnes Mot, Langue, Sens.', false);
       if (rep && !confirm(`Remplacer toute la liste par ces ${items.length} mots ?`)) return;
-      const r = await rpc('admin_import_words', {p_pw: PW, p_items: items, p_replace: rep}); words = null; S = await rpc('admin_stats', {p_pw: PW}); render();
+      const r = await rpc('admin_import_words', {p_pw: PW, p_items: items, p_replace: rep}); await loadWords(); S = await rpc('admin_stats', {p_pw: PW}); renderTop();
       setMsg('wmsg', `${items.length} mots lus. La liste contient maintenant ${r.total} mots.`, true); }
-    catch(err) { setMsg('wmsg', err.code ? errMsg(err) : 'Fichier illisible. Enregistre-le en .xlsx ou .csv.', false); } };
-  $('wd').ontoggle = async () => { if (!$('wd').open) return;
-    try { if (!words) words = await rpc('admin_words', {p_pw: PW});
-      $('wtable').innerHTML = `<table><thead><tr><th>Mot</th><th>Langue</th><th>Sens</th></tr></thead><tbody>${words.map(w => `<tr><td>${esc(w.word)}</td><td>${esc(w.lang)}</td><td>${esc(w.meaning)}</td></tr>`).join('')}</tbody></table>`; }
-    catch(err) { $('wtable').innerHTML = `<p class="msg err">${esc(errMsg(err))}</p>`; } };
-  if ($('unlaunch')) $('unlaunch').onclick = () => { if (confirm('Annuler le lancement ?\nLes cartes, numéros et indices seront effacés. Les inscriptions restent.')) act('admin_unlaunch', {}, 'amsg', 'Lancement annulé.'); };
-  $('resetall').onclick = () => { if (confirm('Tout réinitialiser ?\nToutes les inscriptions et les cartes seront effacées.') && confirm('Vraiment ? Cette action ne peut pas être annulée.')) act('admin_reset_all', {}, 'amsg', 'Tout a été réinitialisé.'); };
-  $('logout').onclick = () => { ss.del('ss_admin'); PW = null; clearInterval(timer); renderLogin(); };
+    catch(err) { if (!guard(err)) setMsg('wmsg', err.code ? errMsg(err) : 'Fichier illisible. Enregistre-le en .xlsx ou .csv.', false); }
+    e.target.value = ''; };
+  $('wexport').onclick = async () => {
+    try { await loadXLSX(); const ws = XLSX.utils.json_to_sheet(W.map(w => ({Mot: w.word, Langue: w.lang, Sens: w.meaning})));
+      ws['!cols'] = [{wch: 16}, {wch: 12}, {wch: 24}]; const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Mots'); XLSX.writeFile(wb, 'mots-secret-santa.xlsx'); }
+    catch(err) { setMsg('wmsg', 'Le téléchargement a échoué. Réessaie.', false); } };
+  $('resetall').onclick = () => { if (confirm('Tout réinitialiser ?\nLe lancement est annulé et toutes les inscriptions sont effacées.') && confirm('Vraiment ? Cette action ne peut pas être annulée.')) act('admin_reset_all', {}, 'dmsg', 'Tout a été réinitialisé.'); };
+  $('logout').onclick = () => { ss.del('ss_admin'); PW = null; renderLogin(); };
 }
 
-/* ----- Lecture Excel / CSV ----- */
+/* ----- Rafraîchissement ----- */
+async function poll(){
+  if (document.hidden || !PW) return;
+  try { S = await rpc('admin_stats', {p_pw: PW});
+    const a = document.activeElement, inTop = a && $('top').contains(a);
+    if (!inTop) renderTop();
+    if (!view.editing && !(a && a.id === 'pq')) renderPeople();
+  } catch(e) {}
+}
+
+/* ----- Lecture et écriture Excel ----- */
 let xlsxReady = null;
 function loadXLSX(){
   if (window.XLSX) return Promise.resolve();
@@ -227,7 +353,6 @@ async function readRows(file){
   const ws = wb.Sheets[wb.SheetNames[0]];
   return XLSX.utils.sheet_to_json(ws, {header: 1, defval: '', blankrows: false}).map(r => r.map(v => String(v == null ? '' : v).trim()));
 }
-const low = s => String(s).normalize('NFD').replace(DIA, '').toLowerCase().trim();
 function namesFromRows(rows){
   if (!rows.length) return [];
   const h = rows[0].map(low);
@@ -239,7 +364,7 @@ function namesFromRows(rows){
   else if (iPre >= 0 && iNom >= 0) f = r => [r[iPre], r[iNom]].filter(Boolean).join(' ');
   else if (iNom >= 0) f = r => r[iNom];
   else if (iPre >= 0) f = r => r[iPre];
-  else { start = 0; f = r => r.find(Boolean) || ''; }
+  else { start = 0; f = r => r.find(v => v && isNaN(v)) || ''; }
   return [...new Set(rows.slice(start).map(f).map(x => String(x || '').replace(/\s+/g, ' ').trim()).filter(Boolean))];
 }
 function wordsFromRows(rows){
@@ -251,14 +376,7 @@ function wordsFromRows(rows){
   return rows.slice(start).map(r => ({word: r[iW], lang: r[iL], meaning: r[iM]})).filter(x => x.word && x.lang && x.meaning);
 }
 
-function poll(){ clearInterval(timer); timer = setInterval(async () => {
-  if (document.hidden || !PW) return;
-  const busy = document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName) || document.querySelector('details[open]');
-  if (busy) return;
-  try { S = await rpc('admin_stats', {p_pw: PW}); render(); } catch(e) {}
-}, 10000); }
-
-if (PW) rpc('admin_stats', {p_pw: PW}).then(r => { S = r; render(); poll(); }).catch(() => { ss.del('ss_admin'); renderLogin(); });
+if (PW) rpc('admin_stats', {p_pw: PW}).then(r => { S = r; start(); }).catch(() => { ss.del('ss_admin'); renderLogin(); });
 else renderLogin();
 }
 </script>

@@ -140,8 +140,8 @@ async function rpc(fn, args){
   return j;
 }
 const ERR = {
-  already_registered: "Ce nom est déjà inscrit. Si c'est toi, utilise ton code de secours, ou demande à l'orga de réinitialiser ton inscription.",
-  recipient_taken: "Cette personne a déjà été choisie par quelqu'un d'autre. Vérifie ton tirage, ou parle à l'orga.",
+  already_registered: "Ce nom est déjà inscrit. Si c'est bien toi, utilise ton code de secours. Sinon, préviens l'orga : elle pourra libérer ce nom.",
+  recipient_taken: "Cette personne a déjà été choisie par quelqu'un d'autre. Vérifie ton tirage. Si tu es sûr(e) de toi, préviens l'orga : elle pourra la libérer.",
   same_person: "Tu ne peux pas t'offrir un cadeau à toi-même.",
   unknown_person: "Ce nom n'existe plus dans la liste. Recharge la page.",
   unknown_code: "Ce code ne correspond à aucune carte. Vérifie les lettres.",
@@ -184,10 +184,10 @@ const WM = SPRIG.replace('<svg ', '<svg class="wm" ');
 const brand = small => `<header class="brand${small ? ' small' : ''}"><h1>Secret Santa</h1>${small ? '' : '<p>Trouve le mot de ton Santa</p>'}</header>`;
 
 /* ---------- Inscription ---------- */
-let names = [], me = null, to = null, timer = null, current = null;
+let names = [], me = null, to = null, timer = null, current = null, notice = '';
 
-async function startRegistration(){
-  clearTimeout(timer); current = null;
+async function startRegistration(msg){
+  clearTimeout(timer); current = null; notice = typeof msg === 'string' ? msg : '';
   app.innerHTML = brand() + '<p class="loading">Chargement des noms…</p>';
   try { names = await rpc('list_names'); } catch(e) { return renderError(errMsg(e), startRegistration); }
   me = null; to = null; renderPick(1);
@@ -198,6 +198,7 @@ function renderPick(step){
   const sub = step === 1 ? 'Tape ton prénom ou ton nom, puis choisis-toi dans les suggestions.' : 'Tape le prénom ou le nom de la personne que tu as tirée au sort, puis choisis-la.';
   app.innerHTML = brand() + `<section class="panel">
     ${step === 2 ? '<button class="back-link" id="prev">‹ Retour</button>' : ''}
+    ${step === 1 && notice ? `<p class="msg" style="margin:0 0 12px">${esc(notice)}</p>` : ''}
     <p class="step">Étape ${step} sur 3</p><h2>${title}</h2><p class="note">${sub}</p>
     <input class="search" id="q" type="search" placeholder="Ex. Awa, Fall, Moussa N…" autocomplete="off" autocorrect="off" spellcheck="false" style="margin-top:12px">
     <div class="list" id="list" role="listbox"></div></section>
@@ -275,8 +276,17 @@ function renderWaiting(d){
     <section class="panel center"><p class="step">C'est noté</p><h2>Merci, ${first} !</h2>
     <p>Ta carte apparaîtra ici dès que l'orga lancera le jeu. Garde cette page ou reviens sur le même lien.</p>
     <div class="codebox"><small>Ton code de secours</small><b>${esc(d.code)}</b></div>
-    <p class="note">Si tu changes de téléphone, ce code te permet de retrouver ta carte.</p></section>`;
+    <p class="note">Si tu changes de téléphone, ce code te permet de retrouver ta carte.</p></section>
+    <button class="link" id="undo">Je me suis trompé(e) dans mon inscription</button>`;
+  document.getElementById('undo').onclick = undo;
 }
+async function undo(){
+  if (!confirm("Annuler ton inscription pour refaire ton choix ?")) return;
+  try { await rpc('unregister', {p_token: ls.get('ss_token')}); }
+  catch(e) { if (e.code !== 'unknown_token') { alertMsg(errMsg(e)); return; } }
+  ls.del('ss_token'); ls.del('ss_card'); startRegistration();
+}
+function alertMsg(t){ const m = document.getElementById('amsg'); if (m) m.textContent = t; else alert(t); }
 
 /* ---------- Carte ---------- */
 function frontHTML(d){
@@ -339,7 +349,9 @@ function renderCard(d, animate){
     <p class="hint">Touche la carte pour la retourner</p>
     <section class="actions" id="actions">${actionsHTML(d)}</section>
     <p class="code" id="codeline">Ton code de secours&nbsp;: <b>${esc(d.code)}</b></p>
-    <p class="offline" id="off" hidden>Hors ligne : carte enregistrée sur ton téléphone.</p>`;
+    <p class="offline" id="off" hidden>Hors ligne : carte enregistrée sur ton téléphone.</p>
+    <button class="link" id="undo" style="font-size:15px;opacity:.85">Je me suis trompé(e) dans mon inscription</button>`;
+  document.getElementById('undo').onclick = undo;
   const card = document.getElementById('card'), scene = document.getElementById('scene');
   let busy = false;
   if (animate && !reduced && card.animate) {
@@ -398,7 +410,7 @@ async function refresh(first){
     show(d, first || (wasWaiting && d.status === 'ready'));
     const off = document.getElementById('off'); if (off) off.hidden = true;
   } catch(e) {
-    if (e.code === 'unknown_token') { ls.del('ss_token'); ls.del('ss_card'); return startRegistration(); }
+    if (e.code === 'unknown_token') { ls.del('ss_token'); ls.del('ss_card'); return startRegistration("Ton inscription a été annulée par l'orga. Refais ton choix ci-dessous."); }
     if (!current) return renderError(errMsg(e), () => refresh(true));
     const off = document.getElementById('off'); if (off) off.hidden = false;
   }
