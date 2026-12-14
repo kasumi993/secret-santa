@@ -134,7 +134,9 @@ const ERR = {
   empty_name: 'Le nom ne peut pas être vide.',
   word_exists: 'Ce mot existe déjà dans la liste.',
   word_incomplete: 'Remplis le mot, la langue et le sens.',
-  word_in_use: 'Ce mot est sur la carte de quelqu\'un : annule le lancement pour pouvoir le supprimer.',
+  word_in_use: "Ce mot est sur la carte de quelqu'un : on ne peut pas le supprimer.",
+  cards_generated: 'Les cartes sont déjà générées : on ne peut plus remplacer toute la liste.',
+  not_generated: "Les cartes ne sont pas encore générées.",
   unknown_word: "Ce mot n'existe plus. Recharge la page.",
   network: 'Pas de connexion. Réessaie.'
 };
@@ -185,7 +187,8 @@ async function start(){
       <label class="file">Importer Excel<input type="file" id="fwords" accept=".xlsx,.xls,.csv"></label>
       <button class="btn ghost" id="wexport">Télécharger en Excel</button>
     </div>
-    <label class="help" style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="replace"> À l'import, remplacer toute la liste (avant le lancement uniquement)</label>
+    <label class="help" style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="replace"> À l'import, remplacer toute la liste (avant de générer les cartes)</label>
+    <p class="warnbox" id="wgen" hidden>Les cartes sont générées : si tu corriges un mot ou un sens, l'appli suit, mais pas les cartes déjà imprimées.</p>
     <div class="tbl"><table id="wtbl"><colgroup><col style="width:30%"><col style="width:22%"><col><col class="c-act"></colgroup><thead><tr><th>Mot</th><th>Langue</th><th>Sens</th><th></th></tr></thead><tbody id="wbody"><tr><td colspan="4" class="note">Chargement…</td></tr></tbody></table></div>
     <datalist id="langs"></datalist>
     <p class="msg" id="wmsg"></p>
@@ -193,10 +196,11 @@ async function start(){
   </section>
   <section class="card"><h2>Zone sensible</h2>
     <div class="danger-zone">
-      <button class="btn danger" id="resetall">Tout réinitialiser</button>
+      <button class="btn danger" id="resetall">Réinitialiser les inscriptions</button>
+      <button class="btn danger" id="clearcards">Effacer les cartes générées</button>
       <button class="btn ghost" id="logout">Se déconnecter</button>
     </div>
-    <p class="help">« Tout réinitialiser » annule le lancement et efface toutes les inscriptions. La liste des noms et des mots reste.</p>
+    <p class="help">« Réinitialiser les inscriptions » annule le lancement et efface toutes les inscriptions : pratique après tes tests. Les cartes générées restent. « Effacer les cartes générées » n'est possible qu'avant le lancement : à n'utiliser que si les cartes n'ont pas encore été imprimées.</p>
     <p class="msg" id="dmsg"></p>
   </section>`;
   wireStatic();
@@ -208,7 +212,7 @@ async function start(){
 
 /* ----- Haut de page ----- */
 function renderTop(){
-  const s = S, pct = s.total ? Math.round(100 * s.registered / s.total) : 0, launched = !!s.launched_at;
+  const s = S, pct = s.total ? Math.round(100 * s.registered / s.total) : 0, launched = !!s.launched_at, generated = !!s.generated_at;
   const missing = s.participants.filter(p => !p.registered).length;
   const noSanta = s.participants.filter(p => p.registered && !p.has_santa).length;
   $('top').innerHTML = `
@@ -222,28 +226,37 @@ function renderTop(){
         ${launched ? `<span><b>${s.found}</b> mots trouvés</span>` : ''}
       </div>
       ${launched && noSanta ? `<p class="note" style="margin-top:10px">${noSanta} inscrit${noSanta > 1 ? 's attendent' : ' attend'} que son Santa s'inscrive pour avoir ses indices.</p>` : ''}
-      ${s.words < s.total ? `<p class="warnbox">Il manque ${s.total - s.words} mot${s.total - s.words > 1 ? 's' : ''} pour lancer le jeu.</p>` : ''}
+      ${s.words < s.total && !generated ? `<p class="warnbox">Il manque ${s.total - s.words} mot${s.total - s.words > 1 ? 's' : ''} pour générer les cartes.</p>` : ''}
     </div>
     <div class="card stack">
-      <p><span class="status ${launched ? 'on' : ''}">${launched ? (s.finale ? 'Finale ouverte' : 'Jeu lancé') : 'Inscriptions en cours'}</span></p>
-      ${launched ? `<p class="note">Lancé ${esc(fmt(s.launched_at))}. Les retardataires peuvent encore s'inscrire : leur carte se crée tout de suite.</p>
+      <p><span class="status ${launched || generated ? 'on' : ''}">${launched ? (s.finale ? 'Finale ouverte' : 'Jeu lancé') : generated ? 'Cartes prêtes' : 'Inscriptions en cours'}</span></p>
+      ${!generated ? `<button class="btn" id="gen" ${s.total && s.words >= s.total ? '' : 'disabled'}>Générer les cartes</button>
+          <p class="note">Attribue à chacun son mot et les 3 indices qu'il garde. Les cartes peuvent ensuite être imprimées tout de suite, sans attendre les inscriptions.</p>` : ''}
+      ${generated && !launched ? `<p class="note">Cartes générées ${esc(fmt(s.generated_at))}. Elles ne changent plus, même si tu annules un lancement ou réinitialises les inscriptions.</p>
+          <a class="btn ghost" href="/print" style="text-decoration:none">Imprimer les cartes</a>
+          <button class="btn" id="launch">Lancer le jeu</button>
+          <p class="note">Le jour du lancement, les cartes apparaissent dans l'appli avec les numéros d'indices à trouver.</p>` : ''}
+      ${launched ? `<p class="note">Lancé ${esc(fmt(s.launched_at))}. Les retardataires peuvent encore s'inscrire : leurs numéros d'indices apparaissent tout de suite.</p>
           <button class="btn ${s.finale ? 'ghost' : ''}" id="fin">${s.finale ? 'Fermer la finale' : 'Ouvrir la finale'}</button>
+          <p class="note">La finale ajoute un bouton « Révéler mon Santa » sur les cartes de ceux qui n'ont pas trouvé.</p>
           <a class="btn ghost" href="/print" style="text-decoration:none">Imprimer les cartes</a>
           <button class="btn danger" id="unlaunch">Annuler le lancement</button>
-          <p class="note">Annuler efface les cartes et les indices, mais garde les inscriptions. Pratique après un test.</p>
+          <p class="note">Annuler cache les cartes de l'appli. Les cartes et les inscriptions restent.</p>
           <div><p class="lbl">Lire un indice</p><div class="linkbox"><input id="cnum" type="number" min="1" inputmode="numeric" placeholder="Numéro de l'indice"><button class="btn ghost" id="cgo">Lire</button></div>
-          <p class="note" id="cres">Si quelqu'un ne trouve pas qui a son indice, tu peux le lui lire ici.</p></div>`
-        : `<button class="btn" id="launch" ${s.total && s.words >= s.total ? '' : 'disabled'}>Lancer le jeu</button>
-          <p class="note">Les cartes apparaissent sur les téléphones. Tu pourras annuler le lancement à tout moment.</p>`}
+          <p class="note" id="cres">Si quelqu'un ne trouve pas qui a son indice, tu peux le lui lire ici.</p></div>` : ''}
       <div><p class="lbl">Lien à envoyer</p><div class="linkbox"><input id="url" value="${esc(location.origin + '/')}" readonly><button class="btn ghost" id="copy">Copier</button></div></div>
       <p class="msg" id="amsg" role="status"></p>
     </div>`;
+  if ($('gen')) $('gen').onclick = () => {
+    if (!confirm(`Générer les ${S.total} cartes maintenant ?\n\nChacun reçoit son mot et ses 3 indices à garder. Tu pourras ensuite les imprimer.`)) return;
+    act('admin_generate', {}, 'amsg', 'Les cartes sont prêtes. Tu peux les imprimer.');
+  };
   if ($('launch')) $('launch').onclick = () => {
     if (!confirm(`Lancer le jeu maintenant ?\n\n${S.registered} personnes sur ${S.total} sont inscrites. Les cartes vont apparaître sur leurs téléphones.`)) return;
     act('admin_launch', {}, 'amsg', 'Le jeu est lancé.');
   };
   if ($('fin')) $('fin').onclick = () => act('admin_set_finale', {p_on: !S.finale}, 'amsg', S.finale ? 'Finale fermée.' : 'Finale ouverte.');
-  if ($('unlaunch')) $('unlaunch').onclick = () => { if (confirm('Annuler le lancement ?\nLes cartes, numéros et indices seront effacés. Les inscriptions restent.')) act('admin_unlaunch', {}, 'amsg', 'Lancement annulé. Les inscriptions sont conservées.'); };
+  if ($('unlaunch')) $('unlaunch').onclick = () => { if (confirm("Annuler le lancement ?\nLes cartes disparaissent de l'appli. Les cartes générées et les inscriptions restent.")) act('admin_unlaunch', {}, 'amsg', 'Lancement annulé. Les cartes et les inscriptions sont conservées.'); };
   if ($('cgo')) { const read = async () => { const n = parseInt($('cnum').value, 10); if (!n) return;
       try { const c = await rpc('admin_clue', {p_pw: PW, p_number: n}); $('cres').innerHTML = `<b>Indice n° ${esc(c.num)}</b> · ${esc(c.text)}<br><i>Son prix : ${esc(c.question)}</i>`; }
       catch(e) { if (!guard(e)) $('cres').textContent = e.code === 'unknown_clue' ? "Cet indice n'existe pas (encore)." : errMsg(e); } };
@@ -280,7 +293,7 @@ async function saveName(id){
 }
 async function act(fn, args, msgId, okText){
   try { const r = await rpc(fn, Object.assign({p_pw: PW}, args || {})); S = (r && r.participants) ? r : await rpc('admin_stats', {p_pw: PW});
-    renderTop(); renderPeople(); if (fn === 'admin_launch' || fn === 'admin_unlaunch' || fn === 'admin_reset_all') loadWords(); if (okText) setMsg(msgId, okText, true); return r; }
+    renderTop(); renderPeople(); if (['admin_launch', 'admin_unlaunch', 'admin_reset_all', 'admin_generate', 'admin_clear_cards'].includes(fn)) loadWords(); if (okText) setMsg(msgId, okText, true); return r; }
   catch(e) { if (!guard(e)) setMsg(msgId, errMsg(e), false); }
 }
 
@@ -300,6 +313,7 @@ function renderWords(){
   const langs = [...new Set(W.map(w => w.lang).concat(['wolof', 'pulaar', 'sérère', 'diola', 'mandinka', 'soninké']))];
   $('langs').innerHTML = langs.map(l => `<option value="${esc(l)}">`).join('');
   $('wcount').textContent = `${W.length} mots pour ${S.total} participants` + (W.length >= S.total ? '' : ` : il en manque ${S.total - W.length}`);
+  $('wgen').hidden = !S.generated_at;
   const add = view.adding ? `<tr class="new" data-id="new"><td><input data-f="word" placeholder="Mot"></td><td><input data-f="lang" list="langs" placeholder="Langue"></td><td><input data-f="meaning" placeholder="Sens en français"></td><td><button class="icon ok" data-w="addsave" title="Ajouter ce mot" aria-label="Ajouter ce mot">${ICON.check}</button></td></tr>` : '';
   $('wadd').textContent = view.adding ? "Annuler l'ajout" : 'Ajouter un mot';
   $('wadd').className = view.adding ? 'btn ghost' : 'btn';
@@ -362,7 +376,8 @@ function wireStatic(){
     try { await loadXLSX(); const ws = XLSX.utils.json_to_sheet(W.map(w => ({Mot: w.word, Langue: w.lang, Sens: w.meaning})));
       ws['!cols'] = [{wch: 16}, {wch: 12}, {wch: 24}]; const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Mots'); XLSX.writeFile(wb, 'mots-secret-santa.xlsx'); }
     catch(err) { setMsg('wmsg', 'Le téléchargement a échoué. Réessaie.', false); } };
-  $('resetall').onclick = () => { if (confirm('Tout réinitialiser ?\nLe lancement est annulé et toutes les inscriptions sont effacées.') && confirm('Vraiment ? Cette action ne peut pas être annulée.')) act('admin_reset_all', {}, 'dmsg', 'Tout a été réinitialisé.'); };
+  $('resetall').onclick = () => { if (confirm('Réinitialiser les inscriptions ?\nLe lancement est annulé et toutes les inscriptions sont effacées. Les cartes générées restent.') && confirm('Vraiment ? Cette action ne peut pas être annulée.')) act('admin_reset_all', {}, 'dmsg', 'Inscriptions effacées. Les cartes générées sont conservées.'); };
+  $('clearcards').onclick = () => { if (confirm('Effacer les cartes générées ?\nSi tu les as déjà imprimées, elles ne correspondront plus à rien.') && confirm('Vraiment ? Il faudra les régénérer et les réimprimer.')) act('admin_clear_cards', {}, 'dmsg', 'Cartes effacées. Tu peux en générer de nouvelles.'); };
   $('logout').onclick = () => { ss.del('ss_admin'); PW = null; renderLogin(); };
 }
 

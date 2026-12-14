@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Bodoni+Moda:opsz,wght@6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#FCF4EE;--terra:#B5714B;--terra-d:#94532f;--ink:#2E2622;--soft:#7A6A60;--rule:#E6CFBF;color-scheme:light}
@@ -69,7 +70,14 @@ body.nofoil .pc::before,body.nofoil .pc::after{display:none}
 .holders span{display:block;min-width:19mm;font:400 28pt/1 'Italiana',serif;color:var(--terra)}
 .holders small{display:block;font:500 6.5pt 'Bodoni Moda',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:1.2mm}
 .holders .org{font:500 8pt/1.2 'Bodoni Moda',serif;color:var(--soft);padding-top:4mm}
-.pending{font:italic 500 11.5pt/1.35 'Cormorant Garamond',serif;color:var(--soft);margin-top:7mm;position:relative}
+.fills{display:flex;gap:4mm;justify-content:center;margin:3mm 0 6mm;position:relative}
+.fills span{display:flex;align-items:flex-end;gap:1.2mm;font:500 8pt 'Bodoni Moda',serif;color:var(--soft)}
+.fills i{display:block;width:13mm;height:7mm;border-bottom:.3mm solid #d9bca8}
+.wline{width:62mm;height:8mm;border-bottom:.3mm solid #d9bca8;margin:0 0 6mm;position:relative}
+.qr{display:flex;gap:3.5mm;align-items:center;text-align:left;margin-top:auto;position:relative}
+.qr svg{width:17mm;height:17mm;flex:none}
+.qr p{font:500 7pt/1.45 'Bodoni Moda',serif;color:var(--ink);max-width:50mm}
+.qr small{display:block;color:var(--soft);font-size:6.5pt;margin-top:1mm;letter-spacing:.04em}
 .foot{margin-top:auto;font:500 7.2pt/1.5 'Bodoni Moda',serif;color:var(--ink);max-width:70mm;position:relative}
 .back h2{position:relative;width:100%;margin-top:1mm;font-weight:400}
 .back .mine{font-size:7.3pt;color:var(--soft);max-width:76mm}
@@ -122,23 +130,29 @@ const SPRIG = sprig(), WM = SPRIG.replace('<svg ', '<svg class="wm" ').replace(/
 document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f5f27"/><stop offset=".3" stop-color="#e2c27a"/><stop offset=".5" stop-color="#a97835"/><stop offset=".75" stop-color="#f0d995"/><stop offset="1" stop-color="#8f5f27"/></linearGradient><linearGradient id="goldt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a26"/><stop offset=".22" stop-color="#c79a4b"/><stop offset=".4" stop-color="#f0d895"/><stop offset=".58" stop-color="#b4843c"/><stop offset=".78" stop-color="#e3c272"/><stop offset="1" stop-color="#93622a"/></linearGradient></defs></svg>');
 const gtext = (t, pt) => `<svg class="gt" style="height:${(pt * 1.3).toFixed(2)}pt" aria-label="${esc(t)}"><text x="50%" y="${(pt * 1.0).toFixed(2)}pt" text-anchor="middle" style="font:400 ${pt}pt 'Italiana',serif">${esc(t)}</text></svg>`;
 
+let QR = '';
+function makeQR(url){
+  try {
+    const q = qrcode(0, 'M'); q.addData(url); q.make();
+    const n = q.getModuleCount(); let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+    QR = `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-label="QR code vers l'appli"><path d="${d}" fill="#2E2622"/></svg>`;
+  } catch(e) { QR = ''; }
+}
 function front(c){
   const L = String(c.word).length, fs = Math.min(40, 250 / Math.max(L, 1));
-  let santa;
-  if (!c.santa_len) santa = `<p class="pending">Ton Santa ne s'est pas inscrit.<br>Va voir l'orga.</p>`;
-  else {
-    const n = c.santa_len, bw = n > 8 ? 4.6 : 6;
-    const h = [0, 1, 2].map(i => c.holders[i] != null ? `<span><small>Indice</small>${esc(c.holders[i])}</span>` : `<span class="org">voir l'orga</span>`).join('');
-    santa = `<p class="lab">Ton Santa a le mot</p><div class="boxes" style="--bw:${bw}mm">${'<i></i>'.repeat(n)}</div>
-      <p class="lab">Les indices à trouver</p><div class="holders">${h}</div>`;
-  }
+  const site = location.host;
   return `<div class="pc front">${WM}<div class="sp">${SPRIG}</div>
     <div class="brandline gtx">${gtext('Secret Santa', 14)}</div>
     <p class="who">${esc(c.name)}</p>
     <div class="word gtx">${gtext(c.word, fs)}</div>
     <p class="mine">C'est ton mot. La personne qui le trouve est celle à qui tu offres.</p>
-    <div class="rule"></div>${santa}
-    <p class="foot">Demande autour de toi qui a ces indices, puis trouve qui a le mot&nbsp;: c'est ton Santa.</p></div>`;
+    <div class="rule"></div>
+    <p class="lab">Tes indices à trouver</p>
+    <div class="fills"><span>n°<i></i></span><span>n°<i></i></span><span>n°<i></i></span></div>
+    <p class="lab">Le mot de ton Santa</p>
+    <div class="wline"></div>
+    <div class="qr">${QR}<p>Tes numéros d'indices t'attendent dans l'appli. Scanne ce code pour t'inscrire et les découvrir.<small>${esc(site)}</small></p></div></div>`;
 }
 function back(c){
   const d = c.duties || [];
@@ -151,7 +165,7 @@ function back(c){
 }
 
 function render(cards){
-  const complete = cards.filter(c => c.santa_len && c.holders.length === 3 && c.duties.length >= 3).length;
+  makeQR(location.origin + '/');
   const sheets = [];
   for (let i = 0; i < cards.length; i += 4) {
     const g = cards.slice(i, i + 4); while (g.length < 4) g.push(null);
@@ -169,7 +183,7 @@ function render(cards){
         <button class="mode" data-m="mask">Masque de dorure</button>
         <button class="mode" data-m="nofoil">Couleur sans dorure</button>
       </div>
-      <p><b>${cards.length} cartes</b> sur ${sheets.length / 2} feuilles A4. <b>${complete}</b> cartes sont complètes${complete < cards.length ? ` : les ${cards.length - complete} autres attendent encore des inscriptions (leur Santa ou les gardiens de leurs indices). Imprime de préférence quand tout le monde est inscrit.` : '.'}</p>
+      <p><b>${cards.length} cartes</b> sur ${sheets.length / 2} feuilles A4. Elles ne dépendent pas des inscriptions : tu peux les imprimer dès maintenant. Les numéros d'indices à trouver apparaîtront dans l'appli, et chacun pourra les noter dans les cases de sa carte.</p>
       <p>Réglages : A4, <b>recto verso, retournement sur le bord long</b>, échelle 100 %, marges « aucune », graphiques d'arrière-plan activés. Découpe ensuite au milieu, verticalement puis horizontalement, en suivant le trait très fin.</p>
       <p id="modehelp"></p>
       <p class="warn">En lisant toutes les cartes, on peut deviner qui offre à qui. Si tu joues, confie l'impression à quelqu'un qui ne joue pas.</p>
@@ -191,7 +205,7 @@ async function load(pw){
   try { const cards = await rpc('admin_cards', {p_pw: pw}); ss.set('ss_admin', pw); await document.fonts.ready; render(cards); }
   catch(e) {
     if (e.code === 'bad_password') return login('Mot de passe incorrect.');
-    if (e.code === 'not_launched') return login("Le jeu n'est pas encore lancé : les cartes n'existent pas encore.", true);
+    if (e.code === 'not_generated') return login("Les cartes ne sont pas encore générées. Clique d'abord sur « Générer les cartes » dans l'espace orga.", true);
     login('Connexion impossible. Réessaie.');
   }
 }
