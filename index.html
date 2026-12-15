@@ -440,7 +440,7 @@ function actionsHTML(d){
   if (!d.santa) a = `<p>Dès que ton Santa sera inscrit, tes indices apparaîtront sur ta carte.</p>`;
   else if (d.found) a = `<p class="ok">Tu as trouvé le mot de ton Santa.</p><p>Il ne te reste qu'à trouver la personne qui l'a sur sa carte.</p>`;
   else a = `<button class="btn" id="open">J'ai trouvé le mot de mon Santa</button>
-    <div id="guess" hidden><div class="row"><input class="search" id="g" placeholder="Le mot" autocomplete="off" autocapitalize="none"><button class="btn" id="chk">Vérifier</button></div></div>`;
+    <div id="guess" hidden><div class="row"><input class="search" id="g" placeholder="Le mot" autocomplete="off" autocapitalize="none"><button class="btn" id="chk">Vérifier</button></div><p class="note" style="margin-top:8px">Pas besoin d'une orthographe parfaite : écris-le comme tu l'entends (d ou dd, kh ou x, ou ou u…).</p></div>`;
   if (d.finale && d.santa) a += `<button class="btn ghost" id="rev">Révéler mon Santa</button>`;
   return a + `<p class="msg" id="amsg" role="status"></p>`;
 }
