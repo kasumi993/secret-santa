@@ -166,11 +166,11 @@ async function start(){
   <section class="card" id="people">
     <div class="head"><h2>Participants</h2><span class="note" id="pcount"></span></div>
     <div class="toolbar" id="chips"></div>
-    <div class="tbl"><table><thead><tr><th>Nom</th><th>Inscrit</th><th>Choisi par son Santa</th><th></th></tr></thead><tbody id="pbody"></tbody></table></div>
+    <div class="tbl"><table><thead><tr><th>Nom</th><th>Inscrit</th><th>Vérification</th><th></th></tr></thead><tbody id="pbody"></tbody></table></div>
     <p class="msg" id="pmsg"></p>
     <div class="tips">
       <p><b>Inscrit sous le mauvais nom ?</b> Clique « Réinitialiser » à côté du nom qu'il a pris. Sur son téléphone, il revient à l'écran d'inscription.</p>
-      <p><b>Mauvaise personne choisie ?</b> Le vrai Santa verra « déjà choisie ». Clique « Libérer » à côté de cette personne : celui qui l'avait prise par erreur refait son choix.</p>
+      <p><b>Nom bloqué ?</b> L'appli vérifie chaque inscription avec le tirage officiel. Après 3 erreurs sur un nom, ou 4 essais qui visent la même personne, c'est bloqué. Vérifie avec la personne, puis clique « Débloquer ».</p>
       <p><b>Faute dans un nom ?</b> « Corriger le nom » le change partout, même pour ceux déjà inscrits.</p>
     </div>
     <details><summary>Ajouter des participants</summary>
@@ -202,7 +202,7 @@ async function start(){
       <button class="btn danger" id="clearcards">Effacer les cartes générées</button>
       <button class="btn ghost" id="logout">Se déconnecter</button>
     </div>
-    <p class="help">« Réinitialiser les inscriptions » annule le lancement et efface toutes les inscriptions ainsi que les cartes générées : pratique après tes tests. « Effacer les cartes générées » garde les inscriptions et n'est possible qu'avant le lancement.</p>
+    <p class="help">« Réinitialiser les inscriptions » annule le lancement et efface toutes les inscriptions et tous les blocages : pratique après tes tests. Les cartes générées à partir du tirage restent. « Effacer les cartes générées » n'est possible qu'avant le lancement, et seulement si les cartes ne sont pas encore imprimées.</p>
     <p class="msg" id="dmsg"></p>
   </section>`;
   wireStatic();
@@ -244,19 +244,22 @@ function renderTop(){
         <span><b>${s.words}</b> mots</span>
         ${launched ? `<span><b>${s.found}</b> mots trouvés</span>` : ''}
       </div>
-      ${launched && noSanta ? `<p class="note" style="margin-top:10px">${noSanta} inscrit${noSanta > 1 ? 's attendent' : ' attend'} que son Santa s'inscrive pour avoir ses indices.</p>` : ''}
+      ${launched && noSanta && !s.pairs ? `<p class="note" style="margin-top:10px">${noSanta} inscrit${noSanta > 1 ? 's attendent' : ' attend'} que son Santa s'inscrive pour avoir ses indices.</p>` : ''}
       ${s.words < s.registered && !generated ? `<p class="warnbox">Il manque ${s.registered - s.words} mot${s.registered - s.words > 1 ? 's' : ''} pour générer les cartes des inscrits.</p>` : ''}
     </div>
     <div class="card stack">
       <p><span class="status ${launched || generated ? 'on' : ''}">${launched ? (s.finale ? 'Finale ouverte' : 'Jeu lancé') : generated ? 'Cartes prêtes' : 'Inscriptions en cours'}</span></p>
-      ${!generated ? `<button class="btn" id="gen" ${s.registered && s.words >= s.registered ? '' : 'disabled'}>Générer les cartes des ${s.registered} inscrits</button>
-          <p class="note">Seules les personnes inscrites reçoivent une carte, un mot et 3 indices à garder. Génère quand les inscriptions sont terminées, puis imprime.</p>` : ''}
-      ${generated && !launched ? `<p class="note">${s.cards} cartes générées ${esc(fmt(s.generated_at))}, une par inscrit. Annuler un lancement ne les change pas.</p>
+      ${!generated ? (s.pairs
+          ? `<button class="btn" id="gen" ${s.words >= s.pairs ? '' : 'disabled'}>Générer les ${s.pairs} cartes du tirage</button>
+             <p class="note">Chaque participant du tirage reçoit une carte, un mot et 3 indices à garder.</p>`
+          : `<button class="btn" id="gen" ${s.registered && s.words >= s.registered ? '' : 'disabled'}>Générer les cartes des ${s.registered} inscrits</button>
+             <p class="note">Seules les personnes inscrites reçoivent une carte, un mot et 3 indices à garder. Génère quand les inscriptions sont terminées, puis imprime.</p>`) : ''}
+      ${generated && !launched ? `<p class="note">${s.cards} cartes générées ${esc(fmt(s.generated_at))}${s.pairs ? ', une par participant du tirage. Annuler un lancement ou réinitialiser les inscriptions ne les change pas.' : ', une par inscrit. Annuler un lancement ne les change pas.'}</p>
           ${s.no_card ? `<p class="warnbox">${s.no_card} personne${s.no_card > 1 ? 's se sont inscrites' : " s'est inscrite"} après la génération et n'${s.no_card > 1 ? 'ont' : 'a'} pas de carte. Régénère avant d'imprimer. Sinon, ${s.no_card > 1 ? "leurs cartes n'existeront" : "sa carte n'existera"} que dans l'appli, au lancement.</p>` : ''}
           <a class="btn ghost" href="/print" style="text-decoration:none">Imprimer les cartes</a>
           <button class="btn ghost" id="regen">Régénérer les cartes</button>
           <button class="btn" id="launch">Lancer le jeu</button>
-          <p class="note">Le jour du lancement, les cartes apparaissent dans l'appli avec les numéros d'indices à trouver.</p>` : ''}
+          <p class="note">Le jour du lancement, chacun voit sa carte dans l'appli, une fois son inscription vérifiée.</p>` : ''}
       ${launched ? `<p class="note">Lancé ${esc(fmt(s.launched_at))}. Les retardataires peuvent encore s'inscrire : leurs numéros d'indices apparaissent tout de suite.</p>
           <button class="btn ${s.finale ? 'ghost' : ''}" id="fin">${s.finale ? 'Fermer la finale' : 'Ouvrir la finale'}</button>
           <p class="note">La finale ajoute un bouton « Révéler mon Santa » sur les cartes de ceux qui n'ont pas trouvé.</p>
@@ -270,11 +273,11 @@ function renderTop(){
       <p class="msg" id="amsg" role="status"></p>
     </div>`;
   if ($('gen')) $('gen').onclick = () => {
-    if (!confirm(`Générer les cartes des ${S.registered} inscrits maintenant ?\n\nChaque inscrit reçoit son mot et 3 indices à garder. Les personnes qui ne sont pas inscrites n'auront pas de carte.`)) return;
+    if (!confirm(S.pairs ? `Générer les ${S.pairs} cartes du tirage maintenant ?\n\nChacun reçoit son mot et 3 indices à garder.` : `Générer les cartes des ${S.registered} inscrits maintenant ?\n\nChaque inscrit reçoit son mot et 3 indices à garder. Les personnes qui ne sont pas inscrites n'auront pas de carte.`)) return;
     act('admin_generate', {}, 'amsg', 'Les cartes sont prêtes. Tu peux les imprimer.');
   };
   if ($('regen')) $('regen').onclick = () => {
-    if (!confirm(`Régénérer les cartes avec les ${S.registered} inscrits actuels ?\n\nToutes les cartes changent (mots et indices). Si tu les as déjà imprimées, il faudra les réimprimer.`)) return;
+    if (!confirm(`Régénérer ${S.pairs ? 'les cartes du tirage' : `les cartes avec les ${S.registered} inscrits actuels`} ?\n\nToutes les cartes changent (mots et indices). Si tu les as déjà imprimées, il faudra les réimprimer.`)) return;
     act('admin_generate', {}, 'amsg', 'Nouvelles cartes générées. Tu peux les imprimer.');
   };
   if ($('launch')) $('launch').onclick = () => {
@@ -296,20 +299,22 @@ function renderTop(){
 /* ----- Participants ----- */
 function renderPeople(){
   const all = S.participants, reg = all.filter(p => p.registered).length;
-  const chips = [['all', 'Tous', all.length], ['missing', 'Pas encore inscrits', all.length - reg], ['done', 'Inscrits', reg]];
+  const locked = all.filter(p => p.locked).length;
+  const chips = [['all', 'Tous', all.length], ['missing', 'Pas encore inscrits', all.length - reg], ['done', 'Inscrits', reg]].concat(locked ? [['locked', 'Bloqués', locked]] : []);
   $('chips').innerHTML = chips.map(([k, t, n]) => `<button class="chip ${view.filter === k ? 'on' : ''}" data-f="${k}">${t} (${n})</button>`).join('') +
     `<input class="find" id="pq" type="search" placeholder="Chercher un nom" value="${esc(view.q)}">`;
   $('pcount').textContent = all.length + ' personnes';
   const toks = low(view.q).split(/\s+/).filter(Boolean);
-  const rows = all.filter(p => view.filter === 'all' || (view.filter === 'done') === p.registered)
+  const rows = all.filter(p => view.filter === 'all' || (view.filter === 'locked' ? p.locked : (view.filter === 'done') === p.registered))
     .filter(p => !toks.length || toks.every(t => low(p.name).split(/[\s-]+/).some(w => w.startsWith(t))));
   const yn = b => b ? '<span class="yes">Oui</span>' : '<span class="no">Non</span>';
   $('pbody').innerHTML = rows.length ? rows.map(p => view.editing === p.id
     ? `<tr><td colspan="4"><div class="edit"><input id="ren" value="${esc(p.name)}"><button class="btn" data-a="save" data-id="${p.id}">Enregistrer</button><button class="btn ghost" data-a="cancel">Annuler</button></div></td></tr>`
-    : `<tr><td class="name">${esc(p.name)}</td><td>${yn(p.registered)}</td><td>${yn(p.has_santa)}</td><td class="acts">
+    : `<tr><td class="name">${esc(p.name)}</td><td>${yn(p.registered)}</td><td>${p.locked ? '<span class="no">Bloqué</span>' : p.fails ? `${p.fails} erreur${p.fails > 1 ? 's' : ''}` : ''}</td><td class="acts">
         <button data-a="rename" data-id="${p.id}">Corriger le nom</button>
         ${p.registered ? `<button data-a="reset" data-id="${p.id}" data-n="${esc(p.name)}">Réinitialiser</button>` : ''}
-        ${p.has_santa ? `<button data-a="release" data-id="${p.id}" data-n="${esc(p.name)}">Libérer</button>` : ''}
+        ${p.locked || p.fails ? `<button data-a="unlock" data-id="${p.id}" data-n="${esc(p.name)}">Débloquer</button>` : ''}
+        ${p.has_santa && !S.pairs ? `<button data-a="release" data-id="${p.id}" data-n="${esc(p.name)}">Libérer</button>` : ''}
         ${!p.registered && !p.has_santa ? `<button class="warn" data-a="del" data-id="${p.id}" data-n="${esc(p.name)}">Retirer</button>` : ''}
       </td></tr>`).join('')
     : `<tr><td colspan="4" class="note">${all.length ? 'Personne ne correspond.' : 'Aucun participant pour l\'instant.'}</td></tr>`;
@@ -368,6 +373,7 @@ function wireStatic(){
     if (a === 'rename') { view.editing = id; renderPeople(); }
     else if (a === 'cancel') { view.editing = null; renderPeople(); }
     else if (a === 'save') saveName(id);
+    else if (a === 'unlock') act('admin_unlock', {p_id: id}, 'pmsg', `${n} est débloqué(e) : la personne peut refaire son inscription.`);
     else if (a === 'reset' && confirm(`Réinitialiser l'inscription faite au nom de ${n} ?\nLe choix sera effacé et la personne devra se réinscrire.`)) act('admin_reset_registration', {p_id: id}, 'pmsg', `Inscription au nom de ${n} réinitialisée.`);
     else if (a === 'release' && confirm(`Libérer ${n} ?\nLa personne qui l'avait choisi(e) comme destinataire devra refaire son choix. Tu ne sauras pas qui c'était.`)) act('admin_release_recipient', {p_id: id}, 'pmsg', `${n} est de nouveau libre : son vrai Santa peut le choisir.`);
     else if (a === 'del' && confirm(`Retirer ${n} de la liste ?`)) act('admin_delete_participant', {p_id: id}, 'pmsg', `${n} a été retiré(e).`);
@@ -405,7 +411,7 @@ function wireStatic(){
     try { await loadXLSX(); const ws = XLSX.utils.json_to_sheet(W.map(w => ({Mot: w.word, Langue: w.lang, Sens: w.meaning})));
       ws['!cols'] = [{wch: 16}, {wch: 12}, {wch: 24}]; const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Mots'); XLSX.writeFile(wb, 'mots-secret-santa.xlsx'); }
     catch(err) { setMsg('wmsg', 'Le téléchargement a échoué. Réessaie.', false); } };
-  $('resetall').onclick = () => { if (confirm('Réinitialiser les inscriptions ?\nLe lancement est annulé, toutes les inscriptions et les cartes générées sont effacées.') && confirm('Vraiment ? Cette action ne peut pas être annulée.')) act('admin_reset_all', {}, 'dmsg', 'Inscriptions et cartes effacées. Tu peux repartir de zéro.'); };
+  $('resetall').onclick = () => { if (confirm(S.pairs ? 'Réinitialiser les inscriptions ?\nLe lancement est annulé, les inscriptions et les blocages sont effacés. Les cartes du tirage restent.' : 'Réinitialiser les inscriptions ?\nLe lancement est annulé, toutes les inscriptions et les cartes générées sont effacées.') && confirm('Vraiment ? Cette action ne peut pas être annulée.')) act('admin_reset_all', {}, 'dmsg', S.pairs ? 'Inscriptions effacées. Les cartes du tirage sont conservées.' : 'Inscriptions et cartes effacées. Tu peux repartir de zéro.'); };
   $('clearcards').onclick = () => { if (confirm('Effacer les cartes générées ?\nSi tu les as déjà imprimées, elles ne correspondront plus à rien.') && confirm('Vraiment ? Il faudra les régénérer et les réimprimer.')) act('admin_clear_cards', {}, 'dmsg', 'Cartes effacées. Tu peux en générer de nouvelles.'); };
   $('logout').onclick = () => { ss.del('ss_admin'); PW = null; renderLogin(); };
 }

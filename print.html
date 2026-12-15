@@ -73,6 +73,7 @@ body.nofoil .pc::before,body.nofoil .pc::after{display:none}
 .fills{display:flex;gap:4mm;justify-content:center;margin:3mm 0 6mm;position:relative}
 .fills span{display:flex;align-items:flex-end;gap:1.2mm;font:500 8pt 'Bodoni Moda',serif;color:var(--soft)}
 .fills i{display:block;width:13mm;height:7mm;border-bottom:.3mm solid #d9bca8}
+.fills b{display:block;min-width:12mm;padding:0 1mm .8mm;font:500 15pt/1 'Bodoni Moda',serif;color:var(--ink);text-align:center;border-bottom:.3mm solid #e9d9cc}
 .wline{width:62mm;height:8mm;border-bottom:.3mm solid #d9bca8;margin:0 0 6mm;position:relative}
 .qr{display:flex;gap:3.5mm;align-items:center;text-align:left;margin-top:auto;position:relative}
 .qr svg{width:17mm;height:17mm;flex:none}
@@ -149,10 +150,10 @@ function front(c){
     <p class="mine">C'est ton mot. La personne qui le trouve est celle à qui tu offres.</p>
     <div class="rule"></div>
     <p class="lab">Tes indices à trouver</p>
-    <div class="fills"><span>n°<i></i></span><span>n°<i></i></span><span>n°<i></i></span></div>
+    <div class="fills">${(c.find && c.find.length ? c.find : [null, null, null]).map(n => n == null ? '<span>n°<i></i></span>' : `<span>n°<b>${esc(n)}</b></span>`).join('')}</div>
     <p class="lab">Le mot de ton Santa</p>
     <div class="wline"></div>
-    <div class="qr">${QR}<p>Tes numéros d'indices t'attendent dans l'appli. Scanne ce code pour t'inscrire et les découvrir.<small>${esc(site)}</small></p></div></div>`;
+    <div class="qr">${QR}<p>Trouvé le mot de ton Santa ? Vérifie-le dans l'appli. Scanne ce code pour t'inscrire avec ton nom et celui de la personne que tu as tirée.<small>${esc(site)}</small></p></div></div>`;
 }
 function back(c){
   const d = c.duties || [];
@@ -183,7 +184,7 @@ function render(cards){
         <button class="mode" data-m="mask">Masque de dorure</button>
         <button class="mode" data-m="nofoil">Couleur sans dorure</button>
       </div>
-      <p><b>${cards.length} cartes</b> sur ${sheets.length / 2} feuilles A4. Une carte par personne inscrite au moment de la génération. Les numéros d'indices à trouver apparaîtront dans l'appli, et chacun pourra les noter dans les cases de sa carte.</p>
+      <p><b>${cards.length} cartes</b> sur ${sheets.length / 2} feuilles A4. Une carte par participant du tirage, avec ses 3 numéros d'indices à trouver. Chacun peut aussi retrouver sa carte dans l'appli, une fois inscrit.</p>
       <p>Réglages : A4, <b>recto verso, retournement sur le bord long</b>, échelle 100 %, marges « aucune », graphiques d'arrière-plan activés. Découpe ensuite au milieu, verticalement puis horizontalement, en suivant le trait très fin.</p>
       <p id="modehelp"></p>
       <p class="warn">En lisant toutes les cartes, on peut deviner qui offre à qui. Si tu joues, confie l'impression à quelqu'un qui ne joue pas.</p>
