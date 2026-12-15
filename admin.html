@@ -212,6 +212,23 @@ async function start(){
   timer = setInterval(poll, 10000);
 }
 
+/* ----- Lire un indice ----- */
+function initials(n){ return String(n || '').trim().split(/\s+/).filter(Boolean).map(x => x[0].toUpperCase() + '.').join(' '); }
+function clueHTML(){
+  const c = view.clue;
+  if (!c) return `<p class="note">Si quelqu'un ne trouve pas son indice, tape son numéro : tu verras l'indice et qui le garde.</p>`;
+  if (c.err) return `<p class="note">${esc(c.err)}</p>`;
+  return `<p><b>Indice n° ${esc(c.num)}</b> · ${esc(c.text)}</p>
+    <p class="note"><i>Son prix : ${esc(c.question)}</i></p>
+    <p style="margin-top:6px">Gardé par ${view.clueShow ? `<b>${esc(c.holder)}</b>` : `quelqu'un dont les initiales sont <b>${esc(initials(c.holder))}</b>`}${c.holder_registered ? ' · bien inscrit(e) dans le jeu' : ''}</p>
+    ${c.holder_registered ? '' : `<p class="warnbox">Cette personne n'est plus inscrite : lis-lui l'indice toi-même.</p>`}
+    ${view.clueShow ? `<button class="btn ghost" id="chide" style="margin-top:8px">Masquer le nom</button>` : `<button class="btn ghost" id="cshow" style="margin-top:8px">Afficher le nom</button>`}`;
+}
+function wireClue(){
+  if ($('cshow')) $('cshow').onclick = () => { view.clueShow = true; $('cres').innerHTML = clueHTML(); wireClue(); };
+  if ($('chide')) $('chide').onclick = () => { view.clueShow = false; $('cres').innerHTML = clueHTML(); wireClue(); };
+}
+
 /* ----- Haut de page ----- */
 function renderTop(){
   const s = S, pct = s.total ? Math.round(100 * s.registered / s.total) : 0, launched = !!s.launched_at, generated = !!s.generated_at;
@@ -247,8 +264,8 @@ function renderTop(){
           <button class="btn danger" id="unlaunch">Annuler le lancement</button>
           <p class="note">Annuler cache les cartes de l'appli. Les cartes et les inscriptions restent.</p>
           ${s.no_card ? `<p class="note">${s.no_card} retardataire${s.no_card > 1 ? 's' : ''} sans carte : elle sera créée dans l'appli dès qu'il ou elle l'ouvrira.</p>` : ''}
-          <div><p class="lbl">Lire un indice</p><div class="linkbox"><input id="cnum" type="number" min="1" inputmode="numeric" placeholder="Numéro de l'indice"><button class="btn ghost" id="cgo">Lire</button></div>
-          <p class="note" id="cres">Si quelqu'un ne trouve pas qui a son indice, tu peux le lui lire ici.</p></div>` : ''}
+          <div><p class="lbl">Lire un indice</p><div class="linkbox"><input id="cnum" type="number" min="1" inputmode="numeric" placeholder="Numéro de l'indice" value="${esc(view.cnum || '')}"><button class="btn ghost" id="cgo">Lire</button></div>
+          <div id="cres" style="margin-top:8px">${clueHTML()}</div></div>` : ''}
       <div><p class="lbl">Lien à envoyer</p><div class="linkbox"><input id="url" value="${esc(location.origin + '/')}" readonly><button class="btn ghost" id="copy">Copier</button></div></div>
       <p class="msg" id="amsg" role="status"></p>
     </div>`;
@@ -267,9 +284,12 @@ function renderTop(){
   if ($('fin')) $('fin').onclick = () => act('admin_set_finale', {p_on: !S.finale}, 'amsg', S.finale ? 'Finale fermée.' : 'Finale ouverte.');
   if ($('unlaunch')) $('unlaunch').onclick = () => { if (confirm("Annuler le lancement ?\nLes cartes disparaissent de l'appli. Les cartes générées et les inscriptions restent.")) act('admin_unlaunch', {}, 'amsg', 'Lancement annulé. Les cartes et les inscriptions sont conservées.'); };
   if ($('cgo')) { const read = async () => { const n = parseInt($('cnum').value, 10); if (!n) return;
-      try { const c = await rpc('admin_clue', {p_pw: PW, p_number: n}); $('cres').innerHTML = `<b>Indice n° ${esc(c.num)}</b> · ${esc(c.text)}<br><i>Son prix : ${esc(c.question)}</i>`; }
-      catch(e) { if (!guard(e)) $('cres').textContent = e.code === 'unknown_clue' ? "Cet indice n'existe pas (encore)." : errMsg(e); } };
-    $('cgo').onclick = read; $('cnum').onkeydown = e => { if (e.key === 'Enter') read(); }; }
+      view.cnum = n; view.clueShow = false;
+      try { view.clue = await rpc('admin_clue', {p_pw: PW, p_number: n}); }
+      catch(e) { if (guard(e)) return; view.clue = {err: e.code === 'unknown_clue' ? "Cet indice n'existe pas (encore)." : errMsg(e)}; }
+      $('cres').innerHTML = clueHTML(); wireClue(); };
+    $('cgo').onclick = read; $('cnum').onkeydown = e => { if (e.key === 'Enter') read(); };
+    $('cnum').oninput = e => { view.cnum = e.target.value; }; wireClue(); }
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('url').value); setMsg('amsg', 'Lien copié.', true); } catch(e) { $('url').select(); setMsg('amsg', 'Sélectionne le lien et copie-le.', false); } };
 }
 
