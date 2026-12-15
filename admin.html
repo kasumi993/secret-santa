@@ -54,8 +54,8 @@ table{border-collapse:collapse;width:100%;font-size:17px}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}
 th{font:500 10.5px 'Bodoni Moda',serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);position:sticky;top:0;background:var(--paper);z-index:1}
 tr:last-child td{border-bottom:0}
-td.name{font-weight:600;overflow-wrap:anywhere}
-.yes{color:var(--good);font-weight:700}.no{color:#b3a59b}
+td.name{font-weight:600;overflow-wrap:break-word;min-width:9em}
+.yes{color:var(--good);font-weight:700}.no{color:#b3a59b}.lock{color:var(--bad);font-weight:700}
 .acts{white-space:nowrap;text-align:right}
 .acts button{background:none;border:0;color:var(--terra-d);font:500 15px 'Cormorant Garamond',serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:6px}
 .acts button.warn{color:var(--bad)}
@@ -88,6 +88,18 @@ textarea{min-height:110px;resize:vertical;margin-top:8px}
 #wtbl td{padding:5px 6px}
 #wtbl td:last-child{text-align:center}
 @media(max-width:780px){.top{grid-template-columns:minmax(0,1fr)}.acts{white-space:normal}}
+@media(max-width:700px){
+  #ptbl thead{display:none}
+  #ptbl,#ptbl tbody{display:block}
+  #ptbl tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:10px 12px;border-bottom:1px solid var(--rule)}
+  #ptbl tr:last-child{border-bottom:0}
+  #ptbl td{border:0;padding:0}
+  #ptbl td.name{flex:1 0 100%;min-width:0;font-size:18px}
+  #ptbl td[data-l]::before{content:attr(data-l) " : ";color:var(--soft);font-size:15px}
+  #ptbl td:empty{display:none}
+  #ptbl td.acts{flex:1 0 100%;text-align:left;margin-left:-6px}
+  #ptbl td[colspan]{flex:1 0 100%}
+}
 @media(max-width:640px){
   #wtbl thead{display:none}
   #wtbl,#wtbl tbody{display:block}
@@ -166,7 +178,7 @@ async function start(){
   <section class="card" id="people">
     <div class="head"><h2>Participants</h2><span class="note" id="pcount"></span></div>
     <div class="toolbar" id="chips"></div>
-    <div class="tbl"><table><thead><tr><th>Nom</th><th>Inscrit</th><th>Vérification</th><th></th></tr></thead><tbody id="pbody"></tbody></table></div>
+    <div class="tbl"><table id="ptbl"><thead><tr><th>Nom</th><th>Inscrit</th><th>Vérification</th><th></th></tr></thead><tbody id="pbody"></tbody></table></div>
     <p class="msg" id="pmsg"></p>
     <div class="tips">
       <p><b>Inscrit sous le mauvais nom ?</b> Clique « Réinitialiser » à côté du nom qu'il a pris. Sur son téléphone, il revient à l'écran d'inscription.</p>
@@ -310,7 +322,7 @@ function renderPeople(){
   const yn = b => b ? '<span class="yes">Oui</span>' : '<span class="no">Non</span>';
   $('pbody').innerHTML = rows.length ? rows.map(p => view.editing === p.id
     ? `<tr><td colspan="4"><div class="edit"><input id="ren" value="${esc(p.name)}"><button class="btn" data-a="save" data-id="${p.id}">Enregistrer</button><button class="btn ghost" data-a="cancel">Annuler</button></div></td></tr>`
-    : `<tr><td class="name">${esc(p.name)}</td><td>${yn(p.registered)}</td><td>${p.locked ? '<span class="no">Bloqué</span>' : p.fails ? `${p.fails} erreur${p.fails > 1 ? 's' : ''}` : ''}</td><td class="acts">
+    : `<tr><td class="name">${esc(p.name)}</td><td data-l="Inscrit">${yn(p.registered)}</td><td>${p.locked ? '<span class="lock">Bloqué</span>' : p.fails ? `${p.fails} erreur${p.fails > 1 ? 's' : ''}` : ''}</td><td class="acts">
         <button data-a="rename" data-id="${p.id}">Corriger le nom</button>
         ${p.registered ? `<button data-a="reset" data-id="${p.id}" data-n="${esc(p.name)}">Réinitialiser</button>` : ''}
         ${p.locked || p.fails ? `<button data-a="unlock" data-id="${p.id}" data-n="${esc(p.name)}">Débloquer</button>` : ''}
