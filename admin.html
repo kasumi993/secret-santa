@@ -193,8 +193,8 @@ async function start(){
     <div class="tbl"><table id="wtbl"><colgroup><col style="width:30%"><col style="width:22%"><col><col class="c-act"></colgroup><thead><tr><th>Mot</th><th>Langue</th><th>Sens</th><th></th></tr></thead><tbody id="wbody"><tr><td colspan="4" class="note">Chargement…</td></tr></tbody></table></div>
     <datalist id="langs"></datalist>
     <p class="msg" id="wmsg"></p>
-    <p class="help">Clique dans une case pour corriger : c'est enregistré dès que tu sors de la case. Le fichier Excel a trois colonnes : Mot, Langue, Sens. Pour un mot en français, mets dans Sens sa traduction en anglais (sinon l'indice donnerait directement le mot).</p>
-    <p class="help">À la génération, les langues passent à tour de rôle : tous les mots des langues rares (français, anglais, créole, sérère, diola, mandinka…) sont utilisés, le wolof et le pulaar complètent.</p>
+    <p class="help">Clique dans une case pour corriger : c'est enregistré dès que tu sors de la case. Le fichier Excel a trois colonnes : Mot, Langue, Sens. Pour un mot en français, écris dans Sens la langue puis la traduction, par exemple « sérère : jam ». L'indice dira : « se dit jam en sérère ». Pour un mot ServiceNow, mets la langue « ServiceNow » et, dans Sens, ce que le mot désigne.</p>
+    <p class="help">À la génération, les langues passent à tour de rôle : tous les mots des langues rares (français, anglais, créole, sérère, diola, ServiceNow…) sont utilisés, le wolof et le pulaar complètent.</p>
   </section>
   <section class="card"><h2>Zone sensible</h2>
     <div class="danger-zone">
@@ -319,7 +319,7 @@ const ICON = {
 function renderWords(){
   const toks = low(view.wq).split(/\s+/).filter(Boolean);
   const rows = W.filter(w => !toks.length || toks.every(t => low(w.word + ' ' + w.lang + ' ' + w.meaning).includes(t)));
-  const langs = [...new Set(W.map(w => w.lang).concat(['wolof', 'pulaar', 'sérère', 'diola', 'mandinka', 'soninké']))];
+  const langs = [...new Set(W.map(w => w.lang).concat(['wolof', 'pulaar', 'sérère', 'diola', 'créole', 'français', 'anglais', 'ServiceNow']))];
   $('langs').innerHTML = langs.map(l => `<option value="${esc(l)}">`).join('');
   $('wcount').textContent = `${W.length} mots pour ${S.total} participants` + (W.length >= S.total ? '' : ` : il en manque ${S.total - W.length}`);
   $('wgen').hidden = !S.generated_at;
